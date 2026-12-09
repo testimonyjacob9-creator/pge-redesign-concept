@@ -306,5 +306,39 @@ def team():
           "/who-we-are/investment-team/", body)
 
 
+def news():
+    live = "https://pgequity.com/"
+    arts = [
+        ("2024-11-26", "26 November 2024", "exit", "Exit", "Panoramic successfully exits Hooke Highways",
+         "panoramic-successfully-exits-hooke-highways/"),
+        ("2024-09-04", "4 September 2024", "mbo", "Management buyout", "Panoramic backs Millercare MBO to drive expansion",
+         "panoramic-backs-millercare-management-buy-out-to-drive-expansion-in-northwest-england/"),
+        ("2024-08-28", "28 August 2024", "mbo", "Management buyout", "Panoramic supports MBO of full-service exhibition contractor",
+         "panoramic-supports-mbo-of-full-service-exhibition-contractor/"),
+    ]
+    d0, t0, c0, g0, h0, u0 = arts[0]
+    feature = f'''<a class="news-feature reveal" href="{live}{u0}" data-cat="{c0}" rel="noopener">
+  <time datetime="{d0}">{t0}</time><br><span class="tag">{g0}</span>
+  <h2>{h0}</h2><span class="go">Read the original article <span aria-hidden="true">→</span></span></a>'''
+    rows = "".join(f'''<a class="news-item reveal" href="{live}{u}" data-cat="{c}" rel="noopener">
+  <time datetime="{d}">{t}</time><div><h3>{h}</h3><span class="tag">{g}</span></div><span class="arrow" aria-hidden="true">→</span></a>''' for d, t, c, g, h, u in arts[1:])
+    body = hero("News", "News and insights", "Recent transactions and announcements from the team.") + f'''
+<section class="band"><div class="wrap">
+  <div class="chips" role="group" aria-label="Filter articles">
+    <button class="chip" data-filter="all" aria-pressed="true">All</button>
+    <button class="chip" data-filter="exit" aria-pressed="false">Exits</button>
+    <button class="chip" data-filter="mbo" aria-pressed="false">Management buyouts</button>
+  </div>
+  <p class="status" id="newsStatus" role="status" aria-live="polite">Showing 3 articles</p>
+  {feature}
+  <div class="news-list">{rows}</div>
+  <!-- REVIEW: only the three headlines and dates published on the official homepage are used. Article text, images and the full archive must be supplied or approved by the client. Headline wording differs between the homepage heading and the URL slug for Millercare ("management buy-out ... northwest England"); confirm preferred wording. Entries currently link to the original articles on the existing site. Existing article URLs must be kept or redirected at migration. Categories are inferred from the headlines. -->
+</div></section>
+''' + cta("Have a business in mind?", "Talk to the team about how we could support your plans.")
+    write("news", "News and insights | Panoramic Growth Equity",
+          "Recent news from Panoramic Growth Equity, including management buyouts and exits.",
+          "/news/", body)
+
+
 if __name__ == "__main__":
-    home(); about(); approach(); criteria(); funds(); team()
+    home(); about(); approach(); criteria(); funds(); team(); news()

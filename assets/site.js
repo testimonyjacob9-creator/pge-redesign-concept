@@ -30,3 +30,15 @@
     if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
   }), { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// News filter
+(function(){
+  const chips=document.querySelectorAll('.chip[data-filter]'); if(!chips.length) return;
+  const items=document.querySelectorAll('[data-cat]'); const status=document.getElementById('newsStatus');
+  chips.forEach(c=>c.addEventListener('click',()=>{
+    chips.forEach(x=>x.setAttribute('aria-pressed',String(x===c)));
+    const f=c.dataset.filter; let n=0;
+    items.forEach(i=>{const show=f==='all'||i.dataset.cat===f; i.hidden=!show; if(show) n++;});
+    if(status) status.textContent='Showing '+n+(n===1?' article':' articles');
+  }));
+})();
