@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact us | Panoramic Growth Equity</title>
+<meta name="description" content="Contact Panoramic Growth Equity at our Glasgow or London office, or send us a message about your business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@400;600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="wordmark" href="/" aria-label="Panoramic Growth Equity, home">Panoramic<br><small>Growth Equity</small></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <ul>
+        <li class="has-sub">
+          <button aria-expanded="false" aria-controls="whoSub" id="whoBtn">Who we are</button>
+          <div class="sub" id="whoSub"><a href="/who-we-are/about-us/">About us</a><a href="/who-we-are/our-funds/">Our funds</a><a href="/who-we-are/investment-team/">Investment team</a><a href="/who-we-are/track-record/">Track record</a></div>
+        </li>
+        <li><a href="/investment-criteria/">Investment criteria</a></li><li><a href="/our-approach/">Our approach</a></li><li><a href="/our-portfolio/">Portfolio</a></li><li><a href="/news/">News</a></li>
+        <li><a class="cta-head" href="/contact-us/">Contact us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero" aria-labelledby="page-h">
+  <div class="wrap">
+    <span class="eyebrow">Contact us</span>
+    <h1 id="page-h">Get in touch</h1>
+    <p class="lead">Tell us about your business and what you are looking to achieve.</p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap split">
+  <div class="reveal">
+    <div class="offices" style="grid-template-columns:1fr">
+      <div><h2 style="font-size:1.6rem;margin-bottom:10px">Glasgow</h2>
+        <p>Suite 5, The Garment Factory<br>10 Montrose Street<br>Glasgow G1 1RE<br>
+        <a href="tel:+441413315100">0141 331 5100</a><br><a class="link" href="https://www.google.com/maps/search/?api=1&query=Suite+5+The+Garment+Factory+10+Montrose+Street+Glasgow+G1+1RE" rel="noopener">Get directions <span aria-hidden="true">→</span></a></p></div>
+      <div><h2 style="font-size:1.6rem;margin-bottom:10px">London</h2>
+        <p>Office 1, 1 Coldbath Square<br>Farringdon<br>London EC1R 5HL<br>
+        <a href="tel:+442071003715">020 7100 3715</a><br><a class="link" href="https://www.google.com/maps/search/?api=1&query=Office+1+1+Coldbath+Square+Farringdon+London+EC1R+5HL" rel="noopener">Get directions <span aria-hidden="true">→</span></a></p></div>
+    </div>
+    <!-- REVIEW: confirm which office is the headquarters and the main line. General enquiries email to be supplied. -->
+  </div>
+  <form id="contactForm" class="reveal" name="contact" method="POST" action="/contact-us/thanks/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <h2 style="font-size:1.6rem;margin-bottom:24px">Send us a message</h2>
+    <input type="hidden" name="form-name" value="contact">
+    <p class="hp" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="field"><label for="name">Name <span class="req">(required)</span></label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><p class="err" id="name-err" hidden></p></div>
+    <div class="field"><label for="email">Email <span class="req">(required)</span></label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><p class="err" id="email-err" hidden></p></div>
+    <div class="field"><label for="phone">Phone <span class="req">(required)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-err"><p class="err" id="phone-err" hidden></p></div>
+    <div class="field"><label for="message">Message <span class="req">(required)</span></label><textarea id="message" name="message" rows="6" required aria-describedby="message-err"></textarea><p class="err" id="message-err" hidden></p></div>
+    <label class="check"><input type="checkbox" name="updates"> I would like to receive news and updates.</label>
+    <div class="field">
+      <label class="check"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-err">
+      I consent to Panoramic Growth Equity (Fund Management) LLP using my name, email address and phone number to contact me about my enquiry. <a href="/privacy-policy/">Privacy policy</a>. <span class="req">(required)</span></label>
+      <p class="err" id="consent-err" hidden></p>
+    </div>
+    <button class="btn btn-solid" type="submit">Send message</button>
+    <!-- REVIEW: submission method not confirmed with the client. Written for Netlify Forms; recipient email is set in the Netlify dashboard, not in this file. Consent wording is a placeholder: replace with the firm's approved text. The live form also asks for phone while its consent wording mentions only name and email; confirm. Bot protection is a honeypot; the live site uses a "not a robot" check. -->
+  </form>
+</div></section>
+
+<section class="band approach" aria-labelledby="complaints-h"><div class="wrap prose">
+  <h2 id="complaints-h" style="font-size:1.8rem;margin-bottom:18px">Complaints</h2>
+  <p>If you are dissatisfied with any aspect of our service, please tell us so that we can address your concerns promptly.</p>
+  <p>If you feel we have not resolved your complaint satisfactorily, you may refer it to the Financial Ombudsman Service, an independent body that arbitrates on complaints about financial products and services. A complaint must be referred within six months of the date of our final response.</p>
+  <p>Financial Ombudsman Service, Exchange Tower, Harbour Exchange Square, London E14 9SR.<br>
+  Freephone <a href="tel:08000234567">0800 023 4567</a> or <a href="tel:03001239123">0300 123 9123</a>.<br>
+  <a class="link" href="https://www.financial-ombudsman.org.uk" rel="noopener">financial-ombudsman.org.uk <span aria-hidden="true">→</span></a></p>
+  <!-- REVIEW: wording is a paraphrase. Compliance must supply or approve the final complaints text. Verify the Ombudsman details against its website before launch. -->
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="wordmark" href="/">Panoramic<br><small>Growth Equity</small></a>
+        <p style="margin-top:18px;max-width:34ch">Growth equity and debt for UK small and medium-sized businesses.</p>
+      </div>
+      <div>
+        <h4>Offices</h4>
+        <ul>
+          <li>Glasgow: Suite 5, The Garment Factory, 10 Montrose Street, Glasgow G1 1RE</li>
+          <li>London: Office 1, 1 Coldbath Square, Farringdon, London EC1R 5HL</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+441413315100">0141 331 5100</a></li>
+          <li><a href="tel:+442071003715">020 7100 3715</a></li>
+          <!-- REVIEW: general enquiries email to be supplied by the client; previous address came from a third-party directory and is unverified. -->
+          <li><a href="https://www.linkedin.com/company/panoramic-growth-equity/">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/who-we-are/investment-team/">Investment team</a></li>
+          <li><a href="/who-we-are/our-code-of-conduct/">Code of conduct</a></li>
+          <li><a href="/diversity-inclusion-policy/">Diversity &amp; inclusion</a></li>
+          <li><a href="/privacy-policy/">Privacy policy</a></li>
+          <li><a href="/cookie-policy/">Cookie policy</a></li>
+          <li><a href="/terms-of-use/">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>Panoramic Growth Equity (Fund Management) LLP is authorised and regulated by the Financial Conduct Authority.</p>
+      <p>&copy; 2026 Panoramic Growth Equity (Fund Management) LLP.</p>
+      <p>Independent design concept prepared by Olvra Systems Ltd. This is not the live website and has not been approved by Panoramic Growth Equity.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>

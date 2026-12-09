@@ -83,7 +83,7 @@ def footer():
         <ul>
           <li><a href="tel:+441413315100">0141 331 5100</a></li>
           <li><a href="tel:+442071003715">020 7100 3715</a></li>
-          <li><a href="mailto:team@pgequity.com">team@pgequity.com</a></li>
+          <!-- REVIEW: general enquiries email to be supplied by the client; previous address came from a third-party directory and is unverified. -->
           <li><a href="https://www.linkedin.com/company/panoramic-growth-equity/">LinkedIn</a></li>
         </ul>
       </div>
@@ -340,5 +340,71 @@ def news():
           "/news/", body)
 
 
+def contact():
+    gl = "https://www.google.com/maps/search/?api=1&query=Suite+5+The+Garment+Factory+10+Montrose+Street+Glasgow+G1+1RE"
+    lo = "https://www.google.com/maps/search/?api=1&query=Office+1+1+Coldbath+Square+Farringdon+London+EC1R+5HL"
+    field = lambda i, label, extra="", tag="input": (
+        f'<div class="field"><label for="{i}">{label} <span class="req">(required)</span></label>'
+        + (f'<textarea id="{i}" name="{i}" rows="6" required aria-describedby="{i}-err"></textarea>' if tag == "textarea"
+           else f'<input id="{i}" name="{i}" {extra} required aria-describedby="{i}-err">')
+        + f'<p class="err" id="{i}-err" hidden></p></div>')
+    body = hero("Contact us", "Get in touch",
+                "Tell us about your business and what you are looking to achieve.") + f"""
+<section class="band"><div class="wrap split">
+  <div class="reveal">
+    <div class="offices" style="grid-template-columns:1fr">
+      <div><h2 style="font-size:1.6rem;margin-bottom:10px">Glasgow</h2>
+        <p>Suite 5, The Garment Factory<br>10 Montrose Street<br>Glasgow G1 1RE<br>
+        <a href="tel:+441413315100">0141 331 5100</a><br><a class="link" href="{gl}" rel="noopener">Get directions <span aria-hidden="true">→</span></a></p></div>
+      <div><h2 style="font-size:1.6rem;margin-bottom:10px">London</h2>
+        <p>Office 1, 1 Coldbath Square<br>Farringdon<br>London EC1R 5HL<br>
+        <a href="tel:+442071003715">020 7100 3715</a><br><a class="link" href="{lo}" rel="noopener">Get directions <span aria-hidden="true">→</span></a></p></div>
+    </div>
+    <!-- REVIEW: confirm which office is the headquarters and the main line. General enquiries email to be supplied. -->
+  </div>
+  <form id="contactForm" class="reveal" name="contact" method="POST" action="/contact-us/thanks/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <h2 style="font-size:1.6rem;margin-bottom:24px">Send us a message</h2>
+    <input type="hidden" name="form-name" value="contact">
+    <p class="hp" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    {field("name", "Name", 'autocomplete="name"')}
+    {field("email", "Email", 'type="email" autocomplete="email"')}
+    {field("phone", "Phone", 'type="tel" autocomplete="tel"')}
+    {field("message", "Message", tag="textarea")}
+    <label class="check"><input type="checkbox" name="updates"> I would like to receive news and updates.</label>
+    <div class="field">
+      <label class="check"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-err">
+      I consent to Panoramic Growth Equity (Fund Management) LLP using my name, email address and phone number to contact me about my enquiry. <a href="/privacy-policy/">Privacy policy</a>. <span class="req">(required)</span></label>
+      <p class="err" id="consent-err" hidden></p>
+    </div>
+    <button class="btn btn-solid" type="submit">Send message</button>
+    <!-- REVIEW: submission method not confirmed with the client. Written for Netlify Forms; recipient email is set in the Netlify dashboard, not in this file. Consent wording is a placeholder: replace with the firm's approved text. The live form also asks for phone while its consent wording mentions only name and email; confirm. Bot protection is a honeypot; the live site uses a "not a robot" check. -->
+  </form>
+</div></section>
+
+<section class="band approach" aria-labelledby="complaints-h"><div class="wrap prose">
+  <h2 id="complaints-h" style="font-size:1.8rem;margin-bottom:18px">Complaints</h2>
+  <p>If you are dissatisfied with any aspect of our service, please tell us so that we can address your concerns promptly.</p>
+  <p>If you feel we have not resolved your complaint satisfactorily, you may refer it to the Financial Ombudsman Service, an independent body that arbitrates on complaints about financial products and services. A complaint must be referred within six months of the date of our final response.</p>
+  <p>Financial Ombudsman Service, Exchange Tower, Harbour Exchange Square, London E14 9SR.<br>
+  Freephone <a href="tel:08000234567">0800 023 4567</a> or <a href="tel:03001239123">0300 123 9123</a>.<br>
+  <a class="link" href="https://www.financial-ombudsman.org.uk" rel="noopener">financial-ombudsman.org.uk <span aria-hidden="true">→</span></a></p>
+  <!-- REVIEW: wording is a paraphrase. Compliance must supply or approve the final complaints text. Verify the Ombudsman details against its website before launch. -->
+</div></section>
+"""
+    write("contact-us", "Contact us | Panoramic Growth Equity",
+          "Contact Panoramic Growth Equity at our Glasgow or London office, or send us a message about your business.",
+          "/contact-us/", body)
+
+
+def thanks():
+    body = hero("Contact us", "Thank you", "Your message has been sent.") + """
+<section class="band"><div class="wrap prose">
+  <p class="big">We have received your enquiry.</p>
+  <p><a class="link" href="/">Back to the homepage <span aria-hidden="true">→</span></a></p>
+</div></section>
+"""
+    write("contact-us/thanks", "Thank you | Panoramic Growth Equity", "Your message has been sent.", "/contact-us/", body)
+
+
 if __name__ == "__main__":
-    home(); about(); approach(); criteria(); funds(); team(); news()
+    home(); about(); approach(); criteria(); funds(); team(); news(); contact(); thanks()
