@@ -1,0 +1,310 @@
+#!/usr/bin/env python3
+"""Builds the static site. Run: python3 build.py
+Output paths mirror the live site's existing URLs so redirects stay minimal."""
+import os
+
+SITE = "Panoramic Growth Equity"
+FONTS = "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@400;600&family=Inter:wght@400;500;600&display=swap"
+
+
+# ---------- Shared components ----------
+def head(title, desc):
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{FONTS}">
+<link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+"""
+
+
+def nav_link(href, label, active):
+    cur = ' aria-current="page"' if active == href else ""
+    return f'<a href="{href}"{cur}>{label}</a>'
+
+
+def header(active=""):
+    sub = "".join(nav_link(h, l, active) for h, l in [
+        ("/who-we-are/about-us/", "About us"),
+        ("/who-we-are/our-funds/", "Our funds"),
+        ("/who-we-are/investment-team/", "Investment team"),
+        ("/who-we-are/track-record/", "Track record"),
+    ])
+    items = "".join(f"<li>{nav_link(h, l, active)}</li>" for h, l in [
+        ("/investment-criteria/", "Investment criteria"),
+        ("/our-approach/", "Our approach"),
+        ("/our-portfolio/", "Portfolio"),
+        ("/news/", "News"),
+    ])
+    return f"""<header class="site">
+  <div class="wrap bar">
+    <a class="wordmark" href="/" aria-label="{SITE}, home">Panoramic<br><small>Growth Equity</small></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main" id="mainNav" aria-label="Main">
+      <ul>
+        <li class="has-sub">
+          <button aria-expanded="false" aria-controls="whoSub" id="whoBtn">Who we are</button>
+          <div class="sub" id="whoSub">{sub}</div>
+        </li>
+        {items}
+        <li><a class="cta-head" href="/contact-us/">Contact us</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+"""
+
+
+def footer():
+    return """<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="wordmark" href="/">Panoramic<br><small>Growth Equity</small></a>
+        <p style="margin-top:18px;max-width:34ch">Growth equity and debt for UK small and medium-sized businesses.</p>
+      </div>
+      <div>
+        <h4>Offices</h4>
+        <ul>
+          <li>Glasgow: Suite 5, The Garment Factory, 10 Montrose Street, Glasgow G1 1RE</li>
+          <li>London: Office 1, 1 Coldbath Square, Farringdon, London EC1R 5HL</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+441413315100">0141 331 5100</a></li>
+          <li><a href="tel:+442071003715">020 7100 3715</a></li>
+          <li><a href="mailto:team@pgequity.com">team@pgequity.com</a></li>
+          <li><a href="https://www.linkedin.com/company/panoramic-growth-equity/">LinkedIn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Site</h4>
+        <ul>
+          <li><a href="/who-we-are/investment-team/">Investment team</a></li>
+          <li><a href="/who-we-are/our-code-of-conduct/">Code of conduct</a></li>
+          <li><a href="/diversity-inclusion-policy/">Diversity &amp; inclusion</a></li>
+          <li><a href="/privacy-policy/">Privacy policy</a></li>
+          <li><a href="/cookie-policy/">Cookie policy</a></li>
+          <li><a href="/terms-of-use/">Terms of use</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <p>Panoramic Growth Equity (Fund Management) LLP is authorised and regulated by the Financial Conduct Authority.</p>
+      <p>&copy; 2026 Panoramic Growth Equity (Fund Management) LLP.</p>
+      <p>Independent design concept prepared by Olvra Systems Ltd. This is not the live website and has not been approved by Panoramic Growth Equity.</p>
+    </div>
+  </div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
+"""
+
+
+def hero(eyebrow, h1, lead):
+    return f"""<section class="page-hero" aria-labelledby="page-h">
+  <div class="wrap">
+    <span class="eyebrow">{eyebrow}</span>
+    <h1 id="page-h">{h1}</h1>
+    <p class="lead">{lead}</p>
+  </div>
+</section>
+"""
+
+
+def cta(title="We are looking for management teams with growth ambitions.",
+        text="If you run or lead a UK business and want to discuss your options, we would like to hear from you."):
+    return f"""<section class="closing" aria-labelledby="cta-h">
+  <div class="wrap reveal">
+    <span class="eyebrow" style="color:#d6ece9">Get in touch</span>
+    <h2 id="cta-h">{title}</h2>
+    <p>{text}</p>
+    <a class="btn btn-solid" href="/contact-us/">Contact us</a>
+  </div>
+</section>
+"""
+
+
+def write(path, title, desc, active, body):
+    html = head(title, desc) + header(active) + f'<main id="main">\n{body}</main>\n' + footer()
+    out = os.path.join(path, "index.html") if path else "index.html"
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
+    open(out, "w", encoding="utf-8").write(html)
+    print("wrote", out)
+
+
+# ---------- Pages ----------
+def home():
+    main = open("src/home-main.html", encoding="utf-8").read()
+    write("", "Panoramic Growth Equity | UK Growth Capital and Buyout Funding",
+          "Panoramic Growth Equity invests £2m–£8m in privately owned UK small and medium-sized businesses, through management buyouts, private floats and growth capital.",
+          "/", main)
+
+
+def about():
+    body = hero("Who we are", "About us",
+                "An equity and debt investor in UK small and medium-sized businesses.") + """
+<section class="band"><div class="wrap split">
+  <div class="reveal prose">
+    <h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem);margin-bottom:24px">Founded in 2009 by three investors.</h2>
+    <p class="big">Stephen Campbell, David Wilson and Malcolm Kpedekpo set up Panoramic in 2009.</p>
+    <p>We invest between £2m and £8m in companies with turnover above £3m and the potential to grow, across a range of sectors.</p>
+    <p>Our capital is flexible. We invest in development capital, replacement capital and management buy-ins and buyouts.</p>
+    <p><a class="link" href="/investment-criteria/">Our investment criteria <span aria-hidden="true">→</span></a></p>
+  </div>
+  <div class="reveal">
+    <dl class="kv">
+      <div><dt>Founded</dt><dd>2009</dd></div>
+      <div><dt>Investment size</dt><dd>£2m–£8m</dd></div>
+      <div><dt>Company turnover</dt><dd>Above £3m</dd></div>
+      <div><dt>Team experience</dt><dd>Over fifty years, combined</dd></div>
+      <div><dt>Companies backed</dt><dd>50 since 2001, including more than 30 since 2009</dd></div>
+    </dl>
+    <p class="footnote">As published on the existing website. The relationship between the 2001 and 2009 figures needs client confirmation before launch.</p>
+    <!-- REVIEW: confirm wording for "50 companies since 2001" vs "over 30 since 2009" with client. One third-party source gives 2008 as founding year; official site says 2009. -->
+  </div>
+</div></section>
+
+<section class="band approach"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Offices</span><h2>Glasgow and London.</h2></div>
+  <div class="offices reveal">
+    <div><h3>Glasgow</h3><p>Suite 5, The Garment Factory<br>10 Montrose Street<br>Glasgow G1 1RE<br><a href="tel:+441413315100">0141 331 5100</a></p></div>
+    <div><h3>London</h3><p>Office 1, 1 Coldbath Square<br>Farringdon<br>London EC1R 5HL<br><a href="tel:+442071003715">020 7100 3715</a></p></div>
+  </div>
+  <!-- REVIEW: confirm which office is the headquarters and which number is the main line. -->
+</div></section>
+""" + cta()
+    write("who-we-are/about-us", "About us | Panoramic Growth Equity",
+          "About Panoramic Growth Equity, an equity and debt investor in UK small and medium-sized businesses, founded in 2009.",
+          "/who-we-are/about-us/", body)
+
+
+def approach():
+    items = [
+        ("SME specialist", "We operate exclusively in the small and medium-sized business market."),
+        ("Partner owned and led", "A small, well-established team that makes decisions quickly and works without bureaucracy."),
+        ("Experience", "Over two decades of investing growth equity, with more than 50 transactions completed."),
+        ("Flexibility", "Unrestricted capital and a flexible approach to structuring each deal around the business."),
+        ("Partnership", "Hands-on advice and assistance for the management team."),
+        ("Deliverability", "A partner-led internal investment committee, backed by committed institutional capital."),
+        ("Pragmatic and straightforward", "Approachable, acting with integrity and keeping to our word."),
+        ("Active support", "We partner with you to grow the business, without running it day to day."),
+    ]
+    li = "".join(f"<li><div><h3>{t}</h3><p>{d}</p></div></li>" for t, d in items)
+    body = hero("Working with us", "Our approach",
+                "We invest between £2m and £8m in privately owned companies with high growth potential, across a broad range of sectors.") + f"""
+<section class="band"><div class="wrap">
+  <div class="head reveal prose">
+    <p class="big">As entrepreneurs ourselves, we know first-hand what it takes to build a business, and we understand the challenges.</p>
+  </div>
+  <ol class="principles reveal">{li}</ol>
+  <p style="margin-top:48px"><a class="link" href="/our-portfolio/">Explore our portfolio <span aria-hidden="true">→</span></a></p>
+  <!-- REVIEW: official page has an empty image above the principles list; replace with approved photography. -->
+</div></section>
+""" + cta()
+    write("our-approach", "Our approach | Panoramic Growth Equity",
+          "Panoramic invests £2m–£8m in high-growth, privately owned UK SMEs. A partner-led team that supports management without running the business day to day.",
+          "/our-approach/", body)
+
+
+def criteria():
+    yes = ["UK companies with historic EBITDA of at least £500k", "An investment need of £2m–£8m",
+           "MBOs, MBIs, EBOs and BIMBOs", "Minority or majority stakes",
+           "Cash out and equity release for business owners", "Secondary purchases", "Any sector",
+           "Management teams focused on an exit", "Replacement capital for retiring shareholders"]
+    no = ["Listed companies and public-to-privates", "Turnarounds", "Lifestyle businesses", "Start-ups"]
+    y = "".join(f"<li>{i}</li>" for i in yes)
+    n = "".join(f"<li>{i}</li>" for i in no)
+    body = hero("Investment criteria", "What we invest in, and what we don’t.",
+                "Clear parameters, so owners and advisers can see quickly whether we are the right partner.") + f"""
+<section class="band"><div class="wrap">
+  <dl class="kv reveal" style="margin-bottom:72px">
+    <div><dt>Investment need</dt><dd>£2m–£8m</dd></div>
+    <div><dt>Historic EBITDA</dt><dd>At least £500k</dd></div>
+    <div><dt>Company turnover</dt><dd>Above £3m</dd></div>
+    <div><dt>Location</dt><dd>UK companies</dd></div>
+  </dl>
+  <!-- REVIEW: homepage mentions revenues of £3m–£20m; the criteria page gives no upper limit. Confirm whether a revenue cap applies before showing one. -->
+  <div class="cols reveal">
+    <div><h2>What we invest in</h2><ul>{y}</ul></div>
+    <div class="no"><h2>What we don’t invest in</h2><ul>{n}</ul></div>
+  </div>
+  <p style="margin-top:56px"><a class="link" href="/our-portfolio/">See how we have helped businesses <span aria-hidden="true">→</span></a></p>
+</div></section>
+""" + cta("Ready to unlock your business potential?", "Get in touch to start a conversation about your plans.")
+    write("investment-criteria", "Investment criteria | Panoramic Growth Equity",
+          "Panoramic’s investment criteria: UK companies with at least £500k EBITDA, seeking £2m–£8m, in any sector. See what we do and do not invest in.",
+          "/investment-criteria/", body)
+
+
+def funds():
+    rows = [
+        ("Panoramic Enterprise Capital Fund 1", "Closed March 2010", "£34m",
+         "Oversubscribed. Could provide up to £3.5m to UK SMEs seeking growth capital. Invested in 9 businesses and has achieved a number of exits. Raised with the support of the Enterprise Capital Funds programme, run by the British Business Bank."),
+        ("Panoramic Growth Fund 2", "Closed April 2016", "£65m",
+         "Oversubscribed, and all Fund 1 investors reinvested. Could provide up to £5m to UK SMEs seeking growth capital. Mainly institutional capital, with the flexibility to invest in development capital, replacement capital and management buy-ins and buyouts."),
+        ("Panoramic SME Fund 3", "First close March 2023, final close July 2023", "£100m",
+         "Oversubscribed, with existing investors from Funds 1 and 2 continuing to back Panoramic. Can provide £2m–£8m to UK SMEs, across development capital, replacement capital and management buy-ins and buyouts."),
+    ]
+    r = "".join(f"""<article class="fund reveal">
+  <div><h3>{n}</h3></div>
+  <div><span class="lbl">Close</span><span class="val" style="font-size:1.05rem">{c}</span></div>
+  <div><span class="lbl">Fund size</span><span class="val">{s}</span></div>
+  <p>{d}</p></article>""" for n, c, s, d in rows)
+    body = hero("Who we are", "Our funds",
+                "Three funds, each backed by institutional capital and a growing base of repeat investors.") + f"""
+<section class="band"><div class="wrap">
+  <div style="border-bottom:1px solid var(--rule)">{r}</div>
+  <p class="footnote">Fund sizes and dates as published on the existing website. Third-party sources report different total assets under management; the client should confirm whether a combined figure is shown.</p>
+  <!-- REVIEW: official site gives July 2023 for the Fund 3 final close; some press reports say August 2023. Confirm. No total AUM figure is shown because none is published on the official site. -->
+</div></section>
+""" + cta("Calling ambitious businesses.", "We are looking for inspiring management teams to work with on their growth ambitions.")
+    write("who-we-are/our-funds", "Our funds | Panoramic Growth Equity",
+          "Panoramic’s three funds: Enterprise Capital Fund 1 (£34m), Growth Fund 2 (£65m) and SME Fund 3 (£100m), investing in UK SMEs.",
+          "/who-we-are/our-funds/", body)
+
+
+def team():
+    groups = [
+        ("Partners", [("Stephen Campbell", "Investment Partner"), ("David Wilson", "Investment Partner"),
+                      ("Malcolm Kpedekpo", "Investment Partner"), ("David Atkinson", "Investment Partner")]),
+        ("Investment team", [("Jake Wilson", "Senior Investment Manager"), ("Katie Ford", "Senior Investment Manager"),
+                             ("Sam Straughan", "Senior Investment Manager"), ("Paul Lavery", "Investment Manager")]),
+        ("Office", [("Janette Thorburn", "Office Manager")]),
+    ]
+
+    def initials(n):
+        p = n.split()
+        return p[0][0] + p[-1][0]
+
+    out = ""
+    for g, people in groups:
+        cards = "".join(f"""<article class="member reveal">
+  <div class="avatar" role="img" aria-label="Photograph of {n} to be supplied">{initials(n)}</div>
+  <h3>{n}</h3><p>{r}</p></article>""" for n, r in people)
+        out += f'<h2 class="team-head">{g}</h2><div class="team-grid">{cards}</div>'
+    body = hero("Who we are", "Investment team",
+                "A small, partner-led team, working with management teams from first meeting to completion.") + f"""
+<section class="band"><div class="wrap">
+{out}
+<!-- REVIEW: names and titles taken from the official team page card text. Confirm: David Atkinson (page URL says Investment Director), Sam Straughan (link text says Investment Manager), spelling of Thorburn (URL uses Thornburn). Photographs, consent and biographies to be supplied; initials are placeholders. Individual profile pages are not built until approved biographies are provided. -->
+</div></section>
+""" + cta("Meet the team over a conversation.", "Tell us about your business, and we will tell you whether we can help.")
+    write("who-we-are/investment-team", "Investment team | Panoramic Growth Equity",
+          "Meet the Panoramic Growth Equity investment team: partners and investment managers working with UK SME management teams.",
+          "/who-we-are/investment-team/", body)
+
+
+if __name__ == "__main__":
+    home(); about(); approach(); criteria(); funds(); team()
