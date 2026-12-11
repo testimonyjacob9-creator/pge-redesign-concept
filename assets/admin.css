@@ -31,3 +31,6 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left
 #toast.show{display:block}
 @media(max-width:800px){.layout{grid-template-columns:1fr}nav#side{display:none;border-right:0;border-bottom:1px solid var(--rule)}nav#side.open{display:block}}
 @media(min-width:801px){#navToggle{display:none}}
+
+/* Make the hidden attribute always win over display rules */
+[hidden]{display:none!important}

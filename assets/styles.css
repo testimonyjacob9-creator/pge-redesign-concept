@@ -229,3 +229,6 @@ form{max-width:640px}
 .check{display:flex;gap:12px;align-items:flex-start;margin-bottom:22px;line-height:1.5;font-weight:400}
 .check input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
 .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+
+/* Make the hidden attribute always win over display rules (news filter, CMS swaps) */
+[hidden]{display:none!important}

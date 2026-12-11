@@ -1,4 +1,4 @@
-import { firebaseConfig, isConfigured } from './firebase-config.js?v=3';
+import { firebaseConfig, isConfigured } from './firebase-config.js?v=4';
 
 const $ = (s, r = document) => r.querySelector(s);
 function h(tag, attrs = {}, ...kids) {
