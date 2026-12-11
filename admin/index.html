@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Panoramic Growth Equity</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/admin.css">
+</head>
+<body>
+<div id="setup" class="center" hidden>
+  <div class="box"><h1>Firebase not configured</h1>
+  <p>Add the Firebase web app config to <code>assets/firebase-config.js</code>, then reload. See <code>docs/ADMIN-SETUP.md</code>.</p></div>
+</div>
+<div id="login" class="center" hidden>
+  <form class="box" id="loginForm" novalidate>
+    <h1>Admin sign in</h1>
+    <label>Email<input type="email" id="loginEmail" autocomplete="username" required></label>
+    <label>Password<input type="password" id="loginPassword" autocomplete="current-password" required></label>
+    <p class="err" id="loginErr" role="alert" hidden></p>
+    <button class="btn" type="submit">Sign in</button>
+    <button class="linkbtn" type="button" id="resetBtn">Forgot password?</button>
+  </form>
+</div>
+<div id="app" hidden>
+  <header class="top"><button class="linkbtn" id="navToggle" aria-expanded="false" aria-controls="side">Menu</button><strong>Admin</strong><span id="who"></span></header>
+  <div class="layout">
+    <nav id="side" aria-label="Admin"></nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="/assets/admin.js"></script>
+</body>
+</html>
