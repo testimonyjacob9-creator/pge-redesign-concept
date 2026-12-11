@@ -36,12 +36,10 @@ def header(active=""):
         ("/who-we-are/about-us/", "About us"),
         ("/who-we-are/our-funds/", "Our funds"),
         ("/who-we-are/investment-team/", "Investment team"),
-        ("/who-we-are/track-record/", "Track record"),
     ])
     items = "".join(f"<li>{nav_link(h, l, active)}</li>" for h, l in [
         ("/investment-criteria/", "Investment criteria"),
         ("/our-approach/", "Our approach"),
-        ("/our-portfolio/", "Portfolio"),
         ("/news/", "News"),
     ])
     return f"""<header class="site">
@@ -90,12 +88,11 @@ def footer():
       <div>
         <h4>Site</h4>
         <ul>
+          <li><a href="/who-we-are/about-us/">About us</a></li>
+          <li><a href="/who-we-are/our-funds/">Our funds</a></li>
           <li><a href="/who-we-are/investment-team/">Investment team</a></li>
-          <li><a href="/who-we-are/our-code-of-conduct/">Code of conduct</a></li>
-          <li><a href="/diversity-inclusion-policy/">Diversity &amp; inclusion</a></li>
-          <li><a href="/privacy-policy/">Privacy policy</a></li>
-          <li><a href="/cookie-policy/">Cookie policy</a></li>
-          <li><a href="/terms-of-use/">Terms of use</a></li>
+          <li><a href="/news/">News</a></li>
+          <!-- REVIEW: legal links (privacy, cookies, terms, code of conduct, diversity and inclusion) removed until those pages are built from the firm\'s approved text. Required before launch. -->
         </ul>
       </div>
     </div>
@@ -209,7 +206,6 @@ def approach():
     <p class="big">As entrepreneurs ourselves, we know first-hand what it takes to build a business, and we understand the challenges.</p>
   </div>
   <ol class="principles reveal">{li}</ol>
-  <p style="margin-top:48px"><a class="link" href="/our-portfolio/">Explore our portfolio <span aria-hidden="true">→</span></a></p>
   <!-- REVIEW: official page has an empty image above the principles list; replace with approved photography. -->
 </div></section>
 """ + cta()
@@ -240,7 +236,6 @@ def criteria():
     <div><h2>What we invest in</h2><ul>{y}</ul></div>
     <div class="no"><h2>What we don’t invest in</h2><ul>{n}</ul></div>
   </div>
-  <p style="margin-top:56px"><a class="link" href="/our-portfolio/">See how we have helped businesses <span aria-hidden="true">→</span></a></p>
 </div></section>
 """ + cta("Ready to unlock your business potential?", "Get in touch to start a conversation about your plans.")
     write("investment-criteria", "Investment criteria | Panoramic Growth Equity",
@@ -372,7 +367,7 @@ def contact():
     <label class="check"><input type="checkbox" name="updates"> I would like to receive news and updates.</label>
     <div class="field">
       <label class="check"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-err">
-      I consent to Panoramic Growth Equity (Fund Management) LLP using my name, email address and phone number to contact me about my enquiry. <a href="/privacy-policy/">Privacy policy</a>. <span class="req">(required)</span></label>
+      I consent to Panoramic Growth Equity (Fund Management) LLP using my name, email address and phone number to contact me about my enquiry. <span class="req">(required)</span></label>
       <p class="err" id="consent-err" hidden></p>
     </div>
     <p class="err" id="formStatus" role="alert" hidden></p>
@@ -408,5 +403,12 @@ def thanks():
     write("contact-us/thanks", "Thank you | Panoramic Growth Equity", "Your message has been sent.", "/contact-us/", body)
 
 
+def article():
+    body = hero("News", "Article", "") + """
+<section class="band"><div class="wrap prose" id="articleRoot"><p>Loading…</p></div></section>
+"""
+    write("news/article", "Article | Panoramic Growth Equity", "News from Panoramic Growth Equity.", "/news/", body)
+
+
 if __name__ == "__main__":
-    home(); about(); approach(); criteria(); funds(); team(); news(); contact(); thanks()
+    home(); about(); approach(); criteria(); funds(); team(); news(); contact(); thanks(); article()
