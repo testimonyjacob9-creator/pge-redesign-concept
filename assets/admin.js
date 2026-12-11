@@ -1,4 +1,4 @@
-import { firebaseConfig, isConfigured } from './firebase-config.js';
+import { firebaseConfig, isConfigured } from './firebase-config.js?v=3';
 
 const $ = (s, r = document) => r.querySelector(s);
 function h(tag, attrs = {}, ...kids) {
@@ -41,7 +41,7 @@ const SCHEMAS = {
 };
 
 async function main() {
-  if (!isConfigured) { $('#setup').hidden = false; return; }
+  if (!isConfigured) { $('#setup').hidden = false; $('#setup p').textContent += ' Loaded project: ' + firebaseConfig.projectId + '.'; return; }
   const V = '10.14.1', B = `https://www.gstatic.com/firebasejs/${V}/`;
   const [A, AU, FS, ST] = await Promise.all([
     import(B + 'firebase-app.js'), import(B + 'firebase-auth.js'),
