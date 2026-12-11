@@ -362,9 +362,8 @@ def contact():
     </div>
     <!-- REVIEW: confirm which office is the headquarters and the main line. General enquiries email to be supplied. -->
   </div>
-  <form id="contactForm" class="reveal" name="contact" method="POST" action="/contact-us/thanks/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+  <form id="contactForm" class="reveal" name="contact" method="POST" action="/.netlify/functions/contact" novalidate>
     <h2 style="font-size:1.6rem;margin-bottom:24px">Send us a message</h2>
-    <input type="hidden" name="form-name" value="contact">
     <p class="hp" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
     {field("name", "Name", 'autocomplete="name"')}
     {field("email", "Email", 'type="email" autocomplete="email"')}
@@ -376,8 +375,9 @@ def contact():
       I consent to Panoramic Growth Equity (Fund Management) LLP using my name, email address and phone number to contact me about my enquiry. <a href="/privacy-policy/">Privacy policy</a>. <span class="req">(required)</span></label>
       <p class="err" id="consent-err" hidden></p>
     </div>
+    <p class="err" id="formStatus" role="alert" hidden></p>
     <button class="btn btn-solid" type="submit">Send message</button>
-    <!-- REVIEW: submission method not confirmed with the client. Written for Netlify Forms; recipient email is set in the Netlify dashboard, not in this file. Consent wording is a placeholder: replace with the firm's approved text. The live form also asks for phone while its consent wording mentions only name and email; confirm. Bot protection is a honeypot; the live site uses a "not a robot" check. -->
+    <!-- REVIEW: submissions go to a Netlify Function that saves the enquiry and sends emails through Brevo (keys held in Netlify environment variables). Client must approve this method, data retention and the privacy notice naming Brevo, Netlify and Google Firebase as processors. Consent wording is a placeholder: replace with the firm's approved text. The live form also asks for phone while its consent wording mentions only name and email; confirm. Bot protection is a honeypot; the live site uses a "not a robot" check. -->
   </form>
 </div></section>
 
@@ -400,6 +400,8 @@ def thanks():
     body = hero("Contact us", "Thank you", "Your message has been sent.") + """
 <section class="band"><div class="wrap prose">
   <p class="big">We have received your enquiry.</p>
+  <p>You should receive a confirmation email shortly. Please wait for feedback from our team.</p>
+  <!-- REVIEW: client to approve the confirmation wording and any response-time statement. -->
   <p><a class="link" href="/">Back to the homepage <span aria-hidden="true">→</span></a></p>
 </div></section>
 """

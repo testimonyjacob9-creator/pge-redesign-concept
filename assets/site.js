@@ -62,6 +62,22 @@
     const c=f.elements['consent'];
     show(c,c.checked?'':'Please confirm your consent so that we can contact you.');
     if(!c.checked&&!first)first=c;
-    if(first){ev.preventDefault();first.focus();}
+    ev.preventDefault();
+    if(first){first.focus();return;}
+    send();
   });
+  async function send(){
+    const st=document.getElementById('formStatus'),btn=f.querySelector('button[type=submit]');
+    st.hidden=true;btn.disabled=true;btn.textContent='Sending…';
+    const body={name:f.elements['name'].value.trim(),email:f.elements['email'].value.trim(),phone:f.elements['phone'].value.trim(),
+      message:f.elements['message'].value.trim(),consent:true,updates:f.elements['updates'].checked,'bot-field':f.elements['bot-field'].value};
+    try{
+      const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+      if(!r.ok)throw new Error('send failed');
+      location.href='/contact-us/thanks/';
+    }catch{
+      st.textContent='Sorry, your message could not be sent. Please try again, or call one of our offices.';
+      st.hidden=false;btn.disabled=false;btn.textContent='Send message';
+    }
+  }
 })();

@@ -1,3 +1,6 @@
+[functions]
+  directory = "netlify/functions"
+
 # Always revalidate admin and shared JavaScript so browsers don't keep old copies.
 [[headers]]
   for = "/admin/*"

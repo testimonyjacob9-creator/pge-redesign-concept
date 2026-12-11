@@ -6,7 +6,7 @@ service cloud.firestore {
     function role() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role; }
     function isAdmin() { return hasUser() && role() == 'admin'; }
     function isEditor() { return hasUser() && role() in ['admin', 'editor']; }
-    function managed(c) { return c in ['news', 'team', 'portfolio']; }
+    function managed(c) { return c in ['news', 'team', 'portfolio', 'reviews']; }
 
     match /users/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
@@ -21,7 +21,23 @@ service cloud.firestore {
       allow create: if isEditor() && request.resource.data.uid == request.auth.uid;
       allow update, delete: if false;
     }
-    // news, team, portfolio: public sees published only. Editors work on drafts. Only admins publish, edit published items, or delete.
+    // Contact form submissions: anyone can create a valid one; only staff can read or update; only admins delete.
+    match /enquiries/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','email','phone','message','consent','updates','status','createdAt','source'])
+        && request.resource.data.keys().hasAll(['name','email','phone','message','consent','status','createdAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string && request.resource.data.email.size() <= 200
+        && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]{2,}$')
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
+        && request.resource.data.message is string && request.resource.data.message.size() >= 10 && request.resource.data.message.size() <= 5000
+        && request.resource.data.consent == true
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt is timestamp;
+      allow read: if isEditor();
+      allow update: if isEditor() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'notes', 'updatedAt', 'updatedBy']);
+      allow delete: if isAdmin();
+    }
+    // news, team, portfolio, reviews: public sees published only. Editors work on drafts. Only admins publish, edit published items, or delete.
     match /{coll}/{id} {
       allow read: if managed(coll) && (resource.data.status == 'published' || isEditor());
       allow create: if managed(coll) && isEditor() && (request.resource.data.status == 'draft' || isAdmin());

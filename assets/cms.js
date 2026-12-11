@@ -22,6 +22,17 @@ async function init() {
     if (em && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) document.querySelectorAll('[data-cms-email]').forEach(n => { const a = n.querySelector('a'); a.href = 'mailto:' + em; a.textContent = em; n.hidden = false; });
   });
 
+  // Homepage reviews (only published, featured, consented)
+  const quotes = document.getElementById('homeQuotes');
+  if (quotes) safe(async () => {
+    const items = (await published('reviews')).filter(r => r.featured).slice(0, 3);
+    if (!items.length) return;
+    quotes.replaceChildren(...items.map(r => h('figure', { class: 'quote' },
+      h('blockquote', {}, '“' + r.quote + '”'),
+      h('cite', {}, r.imageUrl ? h('img', { src: r.imageUrl, alt: r.imageAlt || '', loading: 'lazy', style: 'width:56px;height:56px;object-fit:cover;display:block;margin-bottom:12px' }) : null,
+        h('strong', {}, r.person), [r.role, r.company].filter(Boolean).join(', ')))));
+  });
+
   // Homepage news
   const home = document.getElementById('homeNews');
   if (home) safe(async () => {

@@ -37,7 +37,17 @@ const SCHEMAS = {
     ['state', 'Status', 'select', { req: 1, o: ['Current', 'Exited'] }],
     ['description', 'Description', 'textarea', { max: 2000, rows: 6 }],
     ['imageUrl', 'Logo or image', 'image', { alt: 'imageAlt' }],
-    ['verified', 'Details verified and company consent obtained', 'check', { help: 'Required before publishing. Only add investment details the firm has verified.' }]] }
+    ['verified', 'Details verified and company consent obtained', 'check', { help: 'Required before publishing. Only add investment details the firm has verified.' }]] },
+  reviews: { label: 'Reviews', title: 'person', fields: [
+    ['quote', 'Testimonial text', 'textarea', { req: 1, max: 600, rows: 4 }],
+    ['person', 'Person’s name', 'text', { req: 1, max: 100 }],
+    ['role', 'Job title', 'text', { max: 100 }],
+    ['company', 'Company', 'text', { req: 1, max: 100 }],
+    ['date', 'Date of the testimonial', 'date', {}],
+    ['imageUrl', 'Photograph (only with the person’s consent)', 'image', { alt: 'imageAlt' }],
+    ['featured', 'Show on the homepage', 'check'],
+    ['consent', 'Written consent to publish this testimonial (and photograph, if any) has been obtained', 'check', { help: 'Required before publishing. Only add genuine testimonials from real clients.' }],
+    ['consentNote', 'Where the consent is recorded (e.g. email date or file reference)', 'text', { max: 200 }]] }
 };
 
 async function main() {
@@ -82,7 +92,7 @@ async function main() {
   });
 
   // ---------- Navigation ----------
-  const views = () => [['overview', 'Overview'], ['news', 'News'], ['team', 'Team'], ['portfolio', 'Portfolio'], ['settings', 'Site settings'],
+  const views = () => [['overview', 'Overview'], ['news', 'News'], ['team', 'Team'], ['portfolio', 'Portfolio'], ['reviews', 'Reviews'], ['enquiries', 'Enquiries'], ['settings', 'Site settings'],
     ...(role === 'admin' ? [['audit', 'Audit log']] : [])];
   function buildNav() {
     const side = $('#side'); side.replaceChildren(...views().map(([k, l]) => h('button', { 'data-v': k, onclick: () => go(k) }, l)),
@@ -93,7 +103,7 @@ async function main() {
     $('#side').classList.remove('open');
     document.querySelectorAll('#side button[data-v]').forEach(b => b.toggleAttribute('aria-current', b.dataset.v === v) || (b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
     document.querySelectorAll('#side button[data-v]').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-    if (SCHEMAS[v]) showList(v); else ({ overview: showOverview, settings: showSettings, audit: showAudit })[v]();
+    if (SCHEMAS[v]) showList(v); else ({ overview: showOverview, settings: showSettings, audit: showAudit, enquiries: showEnquiries })[v]();
     main.focus();
   }
 
@@ -106,6 +116,8 @@ async function main() {
       cards.push(h('div', { class: 'card' }, h('b', {}, docs.filter(d => d.status === 'published').length), SCHEMAS[c].label + ' published',
         h('br'), h('small', {}, docs.filter(d => d.status !== 'published').length + ' drafts')));
     }
+    try { const n = (await FS.getDocs(FS.collection(db, 'enquiries'))).docs.filter(d => d.data().status === 'new').length;
+      cards.push(h('div', { class: 'card' }, h('b', {}, n), 'New enquiries')); } catch {}
     main.replaceChildren(h('h2', {}, 'Overview'), h('div', { class: 'cards' }, cards),
       h('p', { class: 'help' }, role === 'admin' ? 'You can publish, unpublish and delete content.' : 'You can create and edit drafts. An administrator publishes them.'));
   }
@@ -188,6 +200,7 @@ async function main() {
       }
       if (status === 'published') {
         if (coll === 'portfolio' && !v.verified) errs.push('Confirm the details are verified and the company has consented before publishing.');
+        if (coll === 'reviews' && (!v.consent || !v.consentNote)) errs.push('Confirm written consent and record where it is kept before publishing.');
         const img = S.fields.find(f => f[2] === 'image');
         if (img && v[img[0]] && !v[img[3].alt]) errs.push('Add an image description before publishing.');
       }
@@ -200,7 +213,7 @@ async function main() {
         await FS.setDoc(ref, { ...v, status, updatedAt: FS.serverTimestamp(), updatedBy: user.email }, { merge: true });
         await audit(status === 'published' ? 'publish' : (d.status === 'published' ? 'unpublish' : (id ? 'save draft' : 'create draft')), coll, ref.id, v[S.title]);
         toast(status === 'published' ? 'Published' : 'Saved as draft'); showList(coll);
-      } catch { fail(['Could not save. You may not have permission for this change.']); }
+      } catch (e) { fail(['Could not save (' + (e.code || 'error') + '). You may lack permission, or the security rules are not deployed.']); }
     }
     const actions = h('div', { class: 'actions' },
       !locked ? h('button', { class: 'btn ghost', type: 'button', onclick: () => save('draft') }, d.status === 'published' ? 'Unpublish (save as draft)' : 'Save draft') : null,
@@ -215,19 +228,83 @@ async function main() {
   }
 
   // ---------- Settings ----------
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   async function showSettings() {
-    const ref = FS.doc(db, 'settings', 'site'); const cur = (await FS.getDoc(ref)).data() || {};
-    const email = h('input', { type: 'email', value: cur.contactEmail || '' }), err = h('div', { class: 'err', role: 'alert', hidden: true });
+    const ref = FS.doc(db, 'settings', 'site'); let cur = {};
+    try { cur = (await FS.getDoc(ref)).data() || {}; } catch {}
+    const contact = h('input', { type: 'email', value: cur.contactEmail || '' }), notify = h('input', { type: 'email', value: cur.notifyEmail || '' });
+    const err = h('div', { class: 'err', role: 'alert', hidden: true });
+    const say = m => { err.textContent = m; err.hidden = false; };
     main.replaceChildren(h('h2', {}, 'Site settings'),
       h('form', { class: 'editor', novalidate: true, onsubmit: async e => {
-        e.preventDefault(); const v = email.value.trim();
-        if (v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { err.textContent = 'Enter a valid email address.'; err.hidden = false; return; }
-        if (role !== 'admin') { err.textContent = 'Only an administrator can change settings.'; err.hidden = false; return; }
-        try { await FS.setDoc(ref, { contactEmail: v, updatedAt: FS.serverTimestamp(), updatedBy: user.email }, { merge: true }); await audit('update settings', 'settings', 'site', 'contactEmail'); toast('Saved'); err.hidden = true; }
-        catch { err.textContent = 'Could not save.'; err.hidden = false; } } },
-        err, h('label', {}, 'General enquiries email shown on the website', email),
-        h('p', { class: 'help' }, 'This is only the address displayed publicly. Contact form notifications are set separately in your hosting dashboard.'),
+        e.preventDefault(); const c = contact.value.trim(), n = notify.value.trim();
+        if ((c && !EMAIL_RE.test(c)) || (n && !EMAIL_RE.test(n))) return say('Enter valid email addresses.');
+        if (role !== 'admin') return say('Only an administrator can change settings.');
+        try { await FS.setDoc(ref, { contactEmail: c, notifyEmail: n, updatedAt: FS.serverTimestamp(), updatedBy: user.email }, { merge: true });
+          await audit('update settings', 'settings', 'site', 'emails'); err.hidden = true; toast('Saved'); }
+        catch (x) { say('Could not save (' + (x.code || 'error') + '). ' + (x.code === 'permission-denied' ? 'Deploy the latest security rules and check your account has the admin role.' : '')); } } },
+        err,
+        h('label', {}, 'Contact email shown on the website', contact),
+        h('p', { class: 'help' }, 'Displayed publicly in the footer and on the contact page.'),
+        h('label', {}, 'Email that receives enquiries', notify),
+        h('p', { class: 'help' }, 'New contact form enquiries are emailed here through Brevo. This setting is readable by site visitors through the public settings, so use a shared mailbox rather than a personal address.'),
         h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'submit', disabled: role !== 'admin' }, 'Save'))));
+  }
+
+  // ---------- Enquiries ----------
+  async function showEnquiries() {
+    main.replaceChildren(h('h2', {}, 'Enquiries'), h('p', {}, 'Loading…'));
+    let rows;
+    try { rows = (await FS.getDocs(FS.collection(db, 'enquiries'))).docs.map(d => ({ id: d.id, ...d.data() })); }
+    catch (x) { return main.replaceChildren(h('h2', {}, 'Enquiries'), h('p', { class: 'err' }, 'Could not load enquiries (' + (x.code || 'error') + '). Deploy the latest security rules.')); }
+    rows.sort((a, b) => (b.createdAt?.toMillis?.() || 0) - (a.createdAt?.toMillis?.() || 0));
+    const q = h('input', { type: 'search', placeholder: 'Search name or email' });
+    const f = h('select', {}, ['all', 'new', 'read', 'replied', 'archived'].map(x => h('option', { value: x }, x === 'all' ? 'All statuses' : x)));
+    const tbody = h('tbody');
+    const draw = () => {
+      const t = q.value.toLowerCase(), s = f.value;
+      const list = rows.filter(r => (s === 'all' || r.status === s) && (String(r.name) + ' ' + String(r.email)).toLowerCase().includes(t));
+      tbody.replaceChildren(...(list.length ? list.map(r => h('tr', {},
+        h('td', {}, r.createdAt?.toDate?.().toLocaleString('en-GB') || ''),
+        h('td', {}, h('button', { class: 'linkbtn', onclick: () => openEnquiry(r.id) }, r.name || '(no name)')),
+        h('td', {}, r.email || ''), h('td', {}, h('span', { class: 'badge ' + (r.status === 'new' ? 'published' : '') }, r.status)))) : [h('tr', {}, h('td', { colspan: 4 }, 'No enquiries.'))]));
+    };
+    q.addEventListener('input', draw); f.addEventListener('change', draw); draw();
+    const csvCell = v => { v = String(v ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    const exportCsv = async () => {
+      const head = ['Received', 'Name', 'Email', 'Phone', 'Message', 'Status', 'Notes'];
+      const body = rows.map(r => [r.createdAt?.toDate?.().toISOString() || '', r.name, r.email, r.phone, r.message, r.status, r.notes].map(csvCell).join(','));
+      const url = URL.createObjectURL(new Blob([[head.map(csvCell).join(','), ...body].join('\n')], { type: 'text/csv' }));
+      const a = h('a', { href: url, download: 'enquiries.csv' }); document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+      await audit('export enquiries', 'enquiries', 'all', rows.length + ' rows');
+    };
+    main.replaceChildren(h('h2', {}, 'Enquiries'),
+      h('div', { class: 'bar' }, h('label', {}, 'Search', q), h('label', {}, 'Status', f), role === 'admin' ? h('button', { class: 'btn ghost', onclick: exportCsv }, 'Export CSV') : null),
+      h('div', { class: 'tablewrap' }, h('table', {}, h('thead', {}, h('tr', {}, ['Received', 'Name', 'Email', 'Status'].map(x => h('th', {}, x)))), tbody)),
+      h('p', { class: 'help' }, 'Enquiries contain personal data. Only share or export them where you have a lawful reason.'));
+  }
+  async function openEnquiry(id) {
+    const ref = FS.doc(db, 'enquiries', id); const e = (await FS.getDoc(ref)).data() || {};
+    const status = h('select', {}, ['new', 'read', 'replied', 'archived'].map(s => h('option', { value: s, selected: e.status === s }, s)));
+    const notes = h('textarea', { rows: 5, maxlength: 2000 }); notes.value = e.notes || '';
+    const err = h('div', { class: 'err', role: 'alert', hidden: true });
+    const row = (l, v) => h('p', {}, h('strong', {}, l + ': '), v);
+    main.replaceChildren(h('h2', {}, 'Enquiry'), h('div', { class: 'editor' },
+      row('Received', e.createdAt?.toDate?.().toLocaleString('en-GB') || ''), row('Name', e.name || ''),
+      row('Email', h('a', { href: 'mailto:' + (e.email || '') }, e.email || '')), row('Phone', h('a', { href: 'tel:' + (e.phone || '') }, e.phone || '')),
+      row('Wants news and updates', e.updates ? 'Yes' : 'No'),
+      h('p', {}, h('strong', {}, 'Message:')), h('p', { style: 'white-space:pre-wrap;margin-bottom:20px' }, e.message || ''),
+      err, h('label', {}, 'Status', status), h('label', {}, 'Internal notes (never shown to the enquirer)', notes),
+      h('div', { class: 'actions' },
+        h('button', { class: 'btn', onclick: async () => {
+          try { await FS.setDoc(ref, { status: status.value, notes: notes.value.trim(), updatedAt: FS.serverTimestamp(), updatedBy: user.email }, { merge: true });
+            await audit('update enquiry', 'enquiries', id, e.name); toast('Saved'); showEnquiries(); }
+          catch (x) { err.textContent = 'Could not save (' + (x.code || 'error') + ').'; err.hidden = false; } } }, 'Save'),
+        role === 'admin' ? h('button', { class: 'btn danger', onclick: async () => {
+          if (!confirm('Delete this enquiry permanently?')) return;
+          try { await FS.deleteDoc(ref); await audit('delete enquiry', 'enquiries', id, e.name); toast('Deleted'); showEnquiries(); }
+          catch (x) { err.textContent = 'Could not delete (' + (x.code || 'error') + ').'; err.hidden = false; } } }, 'Delete') : null,
+        h('button', { class: 'btn ghost', onclick: showEnquiries }, 'Back'))));
   }
 
   // ---------- Audit ----------
