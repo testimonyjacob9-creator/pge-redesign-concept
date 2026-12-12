@@ -232,3 +232,6 @@ form{max-width:640px}
 
 /* Make the hidden attribute always win over display rules (news filter, CMS swaps) */
 [hidden]{display:none!important}
+
+/* Review ratings (shown only when the customer gave a rating) */
+.stars{color:var(--accent);letter-spacing:.12em;font-size:1.05rem;margin-top:14px}

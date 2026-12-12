@@ -29,6 +29,7 @@ async function init() {
     if (!items.length) return;
     quotes.replaceChildren(...items.map(r => h('figure', { class: 'quote' },
       h('blockquote', {}, '“' + r.quote + '”'),
+      (Number.isInteger(r.rating) && r.rating >= 1 && r.rating <= 5) ? h('p', { class: 'stars', role: 'img', 'aria-label': 'Rated ' + r.rating + ' out of 5' }, '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating)) : null,
       h('cite', {}, r.imageUrl ? h('img', { src: r.imageUrl, alt: r.imageAlt || '', loading: 'lazy', style: 'width:56px;height:56px;object-fit:cover;display:block;margin-bottom:12px' }) : null,
         h('strong', {}, r.person), [r.role, r.company].filter(Boolean).join(', ')))));
   });

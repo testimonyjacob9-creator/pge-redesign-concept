@@ -1,4 +1,4 @@
-import { firebaseConfig, isConfigured } from './firebase-config.js?v=7';
+import { firebaseConfig, isConfigured } from './firebase-config.js?v=8';
 
 const $ = (s, r = document) => r.querySelector(s);
 function h(tag, attrs = {}, ...kids) {
@@ -45,6 +45,7 @@ const SCHEMAS = {
     ['company', 'Company', 'text', { req: 1, max: 100 }],
     ['date', 'Date of the testimonial', 'date', {}],
     ['imageUrl', 'Photograph (only with the person’s consent)', 'image', { alt: 'imageAlt' }],
+    ['rating', 'Rating given by the customer (optional; leave blank if none was given)', 'select', { o: ['1', '2', '3', '4', '5'] }],
     ['featured', 'Show on the homepage', 'check'],
     ['consent', 'Written consent to publish this testimonial (and photograph, if any) has been obtained', 'check', { help: 'Required before publishing. Only add genuine testimonials from real clients.' }],
     ['consentNote', 'Where the consent is recorded (e.g. email date or file reference)', 'text', { max: 200 }]] }
@@ -169,7 +170,7 @@ async function main() {
     const errBox = h('div', { class: 'err', role: 'alert', hidden: true });
     const fields = S.fields.map(([k, label, type, o]) => {
       let ctl;
-      if (type === 'select') ctl = h('select', {}, h('option', { value: '' }, 'Select…'), o.o.map(x => h('option', { value: x, selected: d[k] === x }, x)));
+      if (type === 'select') ctl = h('select', {}, h('option', { value: '' }, 'Select…'), o.o.map(x => h('option', { value: x, selected: String(d[k] ?? '') === x }, x)));
       else if (type === 'textarea') { ctl = h('textarea', { rows: o.rows || 5 }); ctl.value = d[k] || ''; }
       else if (type === 'check') { ctl = h('input', { type: 'checkbox', checked: !!d[k] }); }
       else if (type === 'image') {
@@ -202,6 +203,7 @@ async function main() {
       for (const [k, , type] of S.fields) {
         if (type === 'image') { v[k] = state[k] || ''; v[S.fields.find(f => f[0] === k)[3].alt] = inputs[S.fields.find(f => f[0] === k)[3].alt].value.trim(); }
         else if (type === 'check') v[k] = inputs[k].checked;
+        else if (k === 'rating') v[k] = inputs[k].value ? Number(inputs[k].value) : null;
         else if (type === 'number') v[k] = inputs[k].value === '' ? null : Number(inputs[k].value);
         else v[k] = inputs[k].value.trim();
       }
