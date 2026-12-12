@@ -1,4 +1,4 @@
-import { firebaseConfig, isConfigured } from './firebase-config.js?v=5';
+import { firebaseConfig, isConfigured } from './firebase-config.js?v=6';
 
 const $ = (s, r = document) => r.querySelector(s);
 function h(tag, attrs = {}, ...kids) {
@@ -136,7 +136,9 @@ async function main() {
     main.replaceChildren(h('h2', {}, S.label), h('p', {}, 'Loading…'));
     let snap;
     try { snap = await FS.getDocs(FS.collection(db, coll)); }
-    catch (x) { return main.replaceChildren(h('h2', {}, S.label), h('p', { class: 'err', role: 'alert' }, 'Could not load ' + S.label.toLowerCase() + ' (' + (x.code || 'error') + '). Deploy the latest security rules, then reload.')); }
+    catch (x) { return main.replaceChildren(h('h2', {}, S.label),
+      h('div', { class: 'bar' }, h('button', { class: 'btn', type: 'button', onclick: () => openEditor(coll) }, 'New ' + S.label.toLowerCase())),
+      h('p', { class: 'err', role: 'alert' }, 'Could not load the existing ' + S.label.toLowerCase() + ' (' + (x.code || 'error') + '). You can still create a new one, but saving will fail until the latest security rules are deployed.')); }
     const rows = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.updatedAt?.toMillis?.() || 0) - (a.updatedAt?.toMillis?.() || 0));
     const q = h('input', { type: 'search', placeholder: 'Search' }), f = h('select', {}, ['all', 'published', 'draft'].map(x => h('option', { value: x }, x === 'all' ? 'All statuses' : x)));
     const tbody = h('tbody');
