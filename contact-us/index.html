@@ -47,7 +47,8 @@
         <p>Office 1, 1 Coldbath Square<br>Farringdon<br>London EC1R 5HL<br>
         <a href="tel:+442071003715">020 7100 3715</a><br><a class="link" href="https://www.google.com/maps/search/?api=1&query=Office+1+1+Coldbath+Square+Farringdon+London+EC1R+5HL" rel="noopener">Get directions <span aria-hidden="true">→</span></a></p></div>
     </div>
-    <!-- REVIEW: confirm which office is the headquarters and the main line. General enquiries email to be supplied. -->
+    <p data-cms-email hidden><strong>Email:</strong> <a href="#"></a></p>
+    <!-- REVIEW: confirm which office is the headquarters and the main line. Email is set in Admin, Site settings. -->
   </div>
   <form id="contactForm" class="reveal" name="contact" method="POST" action="/.netlify/functions/contact" novalidate>
     <h2 style="font-size:1.6rem;margin-bottom:24px">Send us a message</h2>
@@ -97,7 +98,8 @@
         <ul>
           <li><a href="tel:+441413315100">0141 331 5100</a></li>
           <li><a href="tel:+442071003715">020 7100 3715</a></li>
-          <!-- REVIEW: general enquiries email to be supplied by the client; previous address came from a third-party directory and is unverified. -->
+          <li data-cms-email hidden><a href="#"></a></li>
+          <!-- REVIEW: general enquiries email is set in Admin, Site settings. The earlier address came from a third-party directory and is unverified. -->
           <li><a href="https://www.linkedin.com/company/panoramic-growth-equity/">LinkedIn</a></li>
         </ul>
       </div>
@@ -120,5 +122,6 @@
   </div>
 </footer>
 <script src="/assets/site.js"></script>
+<script type="module" src="/assets/cms.js"></script>
 </body>
 </html>

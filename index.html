@@ -114,7 +114,7 @@
       <span class="eyebrow">Latest news</span>
       <h2 id="news-h">Recent transactions.</h2>
     </div>
-    <div class="news-list">
+    <div class="news-list" id="homeNews">
       <a class="news-item reveal" href="/news/">
         <time datetime="2024-11-26">26 November 2024</time>
         <h3>Panoramic successfully exits Hooke Highways</h3>
@@ -186,7 +186,8 @@
         <ul>
           <li><a href="tel:+441413315100">0141 331 5100</a></li>
           <li><a href="tel:+442071003715">020 7100 3715</a></li>
-          <!-- REVIEW: general enquiries email to be supplied by the client; previous address came from a third-party directory and is unverified. -->
+          <li data-cms-email hidden><a href="#"></a></li>
+          <!-- REVIEW: general enquiries email is set in Admin, Site settings. The earlier address came from a third-party directory and is unverified. -->
           <li><a href="https://www.linkedin.com/company/panoramic-growth-equity/">LinkedIn</a></li>
         </ul>
       </div>
@@ -209,5 +210,6 @@
   </div>
 </footer>
 <script src="/assets/site.js"></script>
+<script type="module" src="/assets/cms.js"></script>
 </body>
 </html>

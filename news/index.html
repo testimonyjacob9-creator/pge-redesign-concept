@@ -38,18 +38,18 @@
 </section>
 
 <section class="band"><div class="wrap">
-  <div class="chips" role="group" aria-label="Filter articles">
+  <div id="newsTools"><div class="chips" role="group" aria-label="Filter articles">
     <button class="chip" data-filter="all" aria-pressed="true">All</button>
     <button class="chip" data-filter="exit" aria-pressed="false">Exits</button>
     <button class="chip" data-filter="mbo" aria-pressed="false">Management buyouts</button>
   </div>
-  <p class="status" id="newsStatus" role="status" aria-live="polite">Showing 3 articles</p>
-  <a class="news-feature reveal" href="https://pgequity.com/panoramic-successfully-exits-hooke-highways/" data-cat="exit" rel="noopener">
+  <p class="status" id="newsStatus" role="status" aria-live="polite">Showing 3 articles</p></div>
+  <div id="newsDynamic"><a class="news-feature reveal" href="https://pgequity.com/panoramic-successfully-exits-hooke-highways/" data-cat="exit" rel="noopener">
   <time datetime="2024-11-26">26 November 2024</time><br><span class="tag">Exit</span>
   <h2>Panoramic successfully exits Hooke Highways</h2><span class="go">Read the original article <span aria-hidden="true">→</span></span></a>
   <div class="news-list"><a class="news-item reveal" href="https://pgequity.com/panoramic-backs-millercare-management-buy-out-to-drive-expansion-in-northwest-england/" data-cat="mbo" rel="noopener">
   <time datetime="2024-09-04">4 September 2024</time><div><h3>Panoramic backs Millercare MBO to drive expansion</h3><span class="tag">Management buyout</span></div><span class="arrow" aria-hidden="true">→</span></a><a class="news-item reveal" href="https://pgequity.com/panoramic-supports-mbo-of-full-service-exhibition-contractor/" data-cat="mbo" rel="noopener">
-  <time datetime="2024-08-28">28 August 2024</time><div><h3>Panoramic supports MBO of full-service exhibition contractor</h3><span class="tag">Management buyout</span></div><span class="arrow" aria-hidden="true">→</span></a></div>
+  <time datetime="2024-08-28">28 August 2024</time><div><h3>Panoramic supports MBO of full-service exhibition contractor</h3><span class="tag">Management buyout</span></div><span class="arrow" aria-hidden="true">→</span></a></div></div>
   <!-- REVIEW: only the three headlines and dates published on the official homepage are used. Article text, images and the full archive must be supplied or approved by the client. Headline wording differs between the homepage heading and the URL slug for Millercare ("management buy-out ... northwest England"); confirm preferred wording. Entries currently link to the original articles on the existing site. Existing article URLs must be kept or redirected at migration. Categories are inferred from the headlines. -->
 </div></section>
 <section class="closing" aria-labelledby="cta-h">
@@ -80,7 +80,8 @@
         <ul>
           <li><a href="tel:+441413315100">0141 331 5100</a></li>
           <li><a href="tel:+442071003715">020 7100 3715</a></li>
-          <!-- REVIEW: general enquiries email to be supplied by the client; previous address came from a third-party directory and is unverified. -->
+          <li data-cms-email hidden><a href="#"></a></li>
+          <!-- REVIEW: general enquiries email is set in Admin, Site settings. The earlier address came from a third-party directory and is unverified. -->
           <li><a href="https://www.linkedin.com/company/panoramic-growth-equity/">LinkedIn</a></li>
         </ul>
       </div>
@@ -103,5 +104,6 @@
   </div>
 </footer>
 <script src="/assets/site.js"></script>
+<script type="module" src="/assets/cms.js"></script>
 </body>
 </html>

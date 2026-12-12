@@ -81,7 +81,8 @@ def footer():
         <ul>
           <li><a href="tel:+441413315100">0141 331 5100</a></li>
           <li><a href="tel:+442071003715">020 7100 3715</a></li>
-          <!-- REVIEW: general enquiries email to be supplied by the client; previous address came from a third-party directory and is unverified. -->
+          <li data-cms-email hidden><a href="#"></a></li>
+          <!-- REVIEW: general enquiries email is set in Admin, Site settings. The earlier address came from a third-party directory and is unverified. -->
           <li><a href="https://www.linkedin.com/company/panoramic-growth-equity/">LinkedIn</a></li>
         </ul>
       </div>
@@ -104,6 +105,7 @@ def footer():
   </div>
 </footer>
 <script src="/assets/site.js"></script>
+<script type="module" src="/assets/cms.js"></script>
 </body>
 </html>
 """
@@ -292,7 +294,7 @@ def team():
     body = hero("Who we are", "Investment team",
                 "A small, partner-led team, working with management teams from first meeting to completion.") + f"""
 <section class="band"><div class="wrap">
-{out}
+<div id="teamDynamic">{out}</div>
 <!-- REVIEW: names and titles taken from the official team page card text. Confirm: David Atkinson (page URL says Investment Director), Sam Straughan (link text says Investment Manager), spelling of Thorburn (URL uses Thornburn). Photographs, consent and biographies to be supplied; initials are placeholders. Individual profile pages are not built until approved biographies are provided. -->
 </div></section>
 """ + cta("Meet the team over a conversation.", "Tell us about your business, and we will tell you whether we can help.")
@@ -319,14 +321,14 @@ def news():
   <time datetime="{d}">{t}</time><div><h3>{h}</h3><span class="tag">{g}</span></div><span class="arrow" aria-hidden="true">→</span></a>''' for d, t, c, g, h, u in arts[1:])
     body = hero("News", "News and insights", "Recent transactions and announcements from the team.") + f'''
 <section class="band"><div class="wrap">
-  <div class="chips" role="group" aria-label="Filter articles">
+  <div id="newsTools"><div class="chips" role="group" aria-label="Filter articles">
     <button class="chip" data-filter="all" aria-pressed="true">All</button>
     <button class="chip" data-filter="exit" aria-pressed="false">Exits</button>
     <button class="chip" data-filter="mbo" aria-pressed="false">Management buyouts</button>
   </div>
-  <p class="status" id="newsStatus" role="status" aria-live="polite">Showing 3 articles</p>
-  {feature}
-  <div class="news-list">{rows}</div>
+  <p class="status" id="newsStatus" role="status" aria-live="polite">Showing 3 articles</p></div>
+  <div id="newsDynamic">{feature}
+  <div class="news-list">{rows}</div></div>
   <!-- REVIEW: only the three headlines and dates published on the official homepage are used. Article text, images and the full archive must be supplied or approved by the client. Headline wording differs between the homepage heading and the URL slug for Millercare ("management buy-out ... northwest England"); confirm preferred wording. Entries currently link to the original articles on the existing site. Existing article URLs must be kept or redirected at migration. Categories are inferred from the headlines. -->
 </div></section>
 ''' + cta("Have a business in mind?", "Talk to the team about how we could support your plans.")
@@ -355,7 +357,8 @@ def contact():
         <p>Office 1, 1 Coldbath Square<br>Farringdon<br>London EC1R 5HL<br>
         <a href="tel:+442071003715">020 7100 3715</a><br><a class="link" href="{lo}" rel="noopener">Get directions <span aria-hidden="true">→</span></a></p></div>
     </div>
-    <!-- REVIEW: confirm which office is the headquarters and the main line. General enquiries email to be supplied. -->
+    <p data-cms-email hidden><strong>Email:</strong> <a href="#"></a></p>
+    <!-- REVIEW: confirm which office is the headquarters and the main line. Email is set in Admin, Site settings. -->
   </div>
   <form id="contactForm" class="reveal" name="contact" method="POST" action="/.netlify/functions/contact" novalidate>
     <h2 style="font-size:1.6rem;margin-bottom:24px">Send us a message</h2>
