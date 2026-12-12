@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panoramic Growth Equity | UK Growth Capital and Buyout Funding</title>
+<meta name="description" content="Panoramic Growth Equity invests £2m–£8m in privately owned UK small and medium-sized businesses, through management buyouts, private floats and growth capital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@400;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --ink: #0e1b2c; --ink-2: #1b2a40; --paper: #ffffff; --stone: #f4f2ed;
+    --text: #1a2330; --muted: #5a6474; --rule: #dcd7cb; --accent: #2f6f73; --accent-soft: #d9e8e6;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --wrap: 1200px; --gutter: clamp(20px, 4vw, 48px);
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+  body { font-family: var(--sans); color: var(--text); background: var(--paper); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--paper); padding: 10px 14px; z-index: 100; }
+  .skip:focus { left: 8px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.12; color: var(--ink); letter-spacing: -.01em; }
+  .eyebrow { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 18px; }
+  .lead { font-size: 1.1rem; color: var(--muted); max-width: 60ch; }
+  .link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-decoration: none; color: var(--ink); border-bottom: 1px solid transparent; padding-bottom: 2px; transition: border-color .25s, gap .25s; }
+  .link:hover { border-color: var(--accent); gap: 12px; }
+  .btn { display: inline-block; padding: 15px 26px; font-weight: 600; font-size: .95rem; text-decoration: none; border: 1px solid var(--ink); transition: background .25s, color .25s; }
+  .btn-solid { background: var(--ink); color: #fff; }
+  .btn-solid:hover { background: var(--accent); border-color: var(--accent); }
+  .btn-ghost { color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: #fff; }
+  .slot { background: var(--stone); border: 1px dashed #b9b3a4; display: flex; align-items: flex-end; padding: 16px; font-size: .78rem; color: var(--muted); position: relative; overflow: hidden; }
+  .slot span { background: var(--paper); padding: 4px 8px; }
+
+  /* Preview banner */
+  .preview { background: #fff4d6; color: #5c4400; font-size: .8rem; text-align: center; padding: 8px 16px; }
+
+  /* Header */
+  header.site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 76px; }
+  .wordmark { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: .01em; }
+  .wordmark small { display: block; font-family: var(--sans); font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-top: 2px; }
+  nav.main ul { list-style: none; display: flex; align-items: center; gap: 30px; }
+  nav.main a { font-size: .9rem; text-decoration: none; color: var(--text); position: relative; padding: 6px 0; }
+  nav.main a::after { content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+  nav.main a:hover::after, nav.main a[aria-current="page"]::after { transform: scaleX(1); }
+  .has-sub { position: relative; }
+  .has-sub > button { font: inherit; font-size: .9rem; background: none; border: 0; color: var(--text); cursor: pointer; padding: 6px 0; }
+  .sub { display: none; position: absolute; top: 100%; left: -16px; background: var(--paper); border: 1px solid var(--rule); min-width: 230px; padding: 10px 0; box-shadow: 0 12px 30px rgba(14,27,44,.08); }
+  .sub.open { display: block; }
+  .sub a { display: block; padding: 10px 20px; }
+  .sub a::after { display: none; }
+  .sub a:hover { background: var(--stone); }
+  .cta-head { font-size: .88rem; font-weight: 600; text-decoration: none; background: var(--ink); color: #fff; padding: 11px 18px; }
+  .cta-head:hover { background: var(--accent); }
+  .menu-btn { display: none; background: none; border: 1px solid var(--rule); padding: 9px 14px; font: inherit; font-size: .9rem; cursor: pointer; color: var(--ink); }
+
+  @media (max-width: 1040px) {
+    nav.main { position: fixed; inset: 76px 0 0 0; background: var(--paper); padding: 24px var(--gutter); overflow-y: auto; transform: translateX(100%); transition: transform .35s ease; visibility: hidden; }
+    nav.main.open { transform: none; visibility: visible; }
+    nav.main ul { flex-direction: column; align-items: stretch; gap: 0; }
+    nav.main ul > li { border-bottom: 1px solid var(--rule); }
+    nav.main a, .has-sub > button { display: block; width: 100%; text-align: left; padding: 16px 0; font-size: 1.05rem; }
+    nav.main a::after { display: none; }
+    .sub { position: static; border: 0; box-shadow: none; padding: 0 0 8px 12px; min-width: 0; }
+    .sub a { padding: 10px 0; }
+    .menu-btn { display: inline-block; }
+    .cta-head { display: none; }
+  }
+
+  /* Hero */
+  .hero { background: var(--ink); color: #e9edf3; padding: clamp(72px, 12vw, 140px) 0 clamp(64px, 9vw, 112px); }
+  .hero .eyebrow { color: #9fd0cb; }
+  .hero h1 { color: #fff; font-size: clamp(2.5rem, 6vw, 4.4rem); max-width: 16ch; }
+  .hero .lead { color: #b9c3d1; margin-top: 26px; font-size: 1.15rem; }
+  .hero .btns { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 40px; }
+  .hero .btn-ghost { color: #fff; border-color: #fff; }
+  .hero .btn-ghost:hover { background: #fff; color: var(--ink); }
+  .hero .btn-solid { background: #fff; color: var(--ink); border-color: #fff; }
+  .hero .btn-solid:hover { background: #9fd0cb; border-color: #9fd0cb; }
+  .facts { margin-top: 72px; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #2c3d57; }
+  .facts div { padding: 26px 24px 0 0; }
+  .facts dt { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: #8c9ab0; }
+  .facts dd { font-family: var(--serif); font-size: 1.35rem; color: #fff; margin-top: 6px; }
+  @media (max-width: 760px) { .facts { grid-template-columns: 1fr 1fr; } .facts div { padding-bottom: 22px; } }
+
+  section.band { padding: clamp(72px, 10vw, 120px) 0; }
+  .split { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  @media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+  .head { max-width: 680px; margin-bottom: 56px; }
+  .head h2 { font-size: clamp(2rem, 4vw, 2.9rem); margin-bottom: 16px; }
+
+  /* Services */
+  .services { border-top: 1px solid var(--rule); }
+  .service { display: grid; grid-template-columns: 90px 1fr 1.3fr; gap: 32px; padding: 44px 0; border-bottom: 1px solid var(--rule); align-items: start; transition: padding-left .4s ease; }
+  .service:hover { padding-left: 10px; }
+  .service .n { font-family: var(--serif); color: var(--accent); font-size: 1.1rem; padding-top: 6px; }
+  .service h3 { font-size: 1.9rem; }
+  .service p { color: var(--muted); }
+  .service .link { margin-top: 18px; }
+  @media (max-width: 760px) { .service { grid-template-columns: 1fr; gap: 10px; } .service:hover { padding-left: 0; } }
+
+  /* Approach */
+  .approach { background: var(--stone); }
+  .points { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; }
+  .point { padding: 26px 0; border-top: 1px solid var(--rule); }
+  .point h3 { font-size: 1.3rem; margin-bottom: 8px; }
+  .point p { color: var(--muted); font-size: .97rem; }
+  @media (max-width: 760px) { .points { grid-template-columns: 1fr; } }
+
+  /* Photo band */
+  .feature { display: grid; grid-template-columns: 1fr 1fr; min-height: 460px; }
+  .feature .slot { min-height: 460px; }
+  .feature .copy { padding: clamp(40px, 6vw, 80px); background: var(--paper); display: flex; flex-direction: column; justify-content: center; }
+  .feature h2 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); margin-bottom: 18px; }
+  .feature p { color: var(--muted); margin-bottom: 30px; }
+  @media (max-width: 860px) { .feature { grid-template-columns: 1fr; } .feature .slot { min-height: 280px; } }
+
+  /* News */
+  .news-list { border-top: 1px solid var(--rule); }
+  .news-item { display: grid; grid-template-columns: 170px 1fr auto; gap: 24px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--rule); text-decoration: none; transition: background .25s; }
+  .news-item:hover { background: var(--stone); }
+  .news-item time { font-size: .88rem; color: var(--muted); }
+  .news-item h3 { font-size: 1.3rem; }
+  .news-item .arrow { color: var(--accent); font-size: 1.2rem; transition: transform .25s; }
+  .news-item:hover .arrow { transform: translateX(6px); }
+  @media (max-width: 680px) { .news-item { grid-template-columns: 1fr; gap: 6px; } .news-item .arrow { display: none; } }
+
+  /* Testimonials */
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .quote blockquote { font-family: var(--serif); font-size: 1.35rem; line-height: 1.35; color: var(--ink); }
+  .quote cite { display: block; margin-top: 18px; font-style: normal; font-size: .88rem; color: var(--muted); }
+  .quote cite strong { color: var(--text); display: block; }
+  @media (max-width: 860px) { .quotes { grid-template-columns: 1fr; } }
+
+  /* Closing */
+  .closing { background: var(--accent); color: #fff; padding: clamp(64px, 9vw, 104px) 0; }
+  .closing h2 { color: #fff; font-size: clamp(2rem, 4vw, 2.9rem); max-width: 22ch; }
+  .closing p { margin: 18px 0 34px; color: #e2f0ee; max-width: 56ch; }
+  .closing .btn-solid { background: #fff; color: var(--ink); border-color: #fff; }
+  .closing .btn-solid:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  footer { background: var(--ink); color: #aab4c4; padding: 72px 0 40px; font-size: .9rem; }
+  .fgrid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
+  @media (max-width: 860px) { .fgrid { grid-template-columns: 1fr 1fr; } }
+  footer h4 { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: #fff; margin-bottom: 14px; font-weight: 600; }
+  footer ul { list-style: none; }
+  footer li { margin-bottom: 8px; }
+  footer a { color: #aab4c4; text-decoration: none; }
+  footer a:hover { color: #fff; text-decoration: underline; }
+  footer .wordmark { color: #fff; }
+  .legal { margin-top: 56px; padding-top: 24px; border-top: 1px solid #26354d; font-size: .8rem; color: #8290a6; }
+  .legal p + p { margin-top: 8px; }
+
+  /* Motion */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    *, *::before, *::after { transition-duration: .01ms !important; }
+  }
+
+/* ---- Inner pages ---- */
+.page-hero{background:var(--ink);color:#fff;padding:clamp(64px,9vw,104px) 0 clamp(48px,6vw,72px)}
+.page-hero .eyebrow{color:#9fd0cb}
+.page-hero h1{color:#fff;font-size:clamp(2.3rem,5vw,3.6rem)}
+.page-hero .lead{color:#b9c3d1;margin-top:20px}
+.prose p{margin-bottom:18px;color:var(--muted);max-width:62ch}
+.prose p.big{font-family:var(--serif);font-size:1.5rem;line-height:1.35;color:var(--ink)}
+.kv{border-top:1px solid var(--rule);margin-top:8px}
+.kv div{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.kv dt{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.kv dd{font-family:var(--serif);font-size:1.2rem;color:var(--ink)}
+@media(max-width:600px){.kv div{grid-template-columns:1fr;gap:4px}}
+.principles{list-style:none;counter-reset:p;display:grid;grid-template-columns:1fr 1fr;column-gap:64px}
+.principles li{counter-increment:p;display:grid;grid-template-columns:48px 1fr;padding:30px 0;border-top:1px solid var(--rule)}
+.principles li::before{content:counter(p,decimal-leading-zero);font-family:var(--serif);color:var(--accent)}
+.principles h3{font-size:1.4rem;margin-bottom:6px}
+.principles p{color:var(--muted);font-size:.97rem}
+@media(max-width:760px){.principles{grid-template-columns:1fr}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px)}
+.cols h2{font-size:1.8rem;margin-bottom:18px}
+.cols ul{list-style:none;border-top:1px solid var(--rule)}
+.cols li{padding:16px 0;border-bottom:1px solid var(--rule)}
+.cols .no li{color:var(--muted)}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.fund{display:grid;grid-template-columns:1.1fr .8fr .7fr 2fr;gap:32px;padding:40px 0;border-top:1px solid var(--rule)}
+.fund h3{font-size:1.6rem}
+.fund .lbl{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.fund .val{font-family:var(--serif);font-size:1.3rem;color:var(--ink)}
+.fund p{color:var(--muted);font-size:.97rem}
+@media(max-width:900px){.fund{grid-template-columns:1fr 1fr}.fund p{grid-column:1/-1}}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:44px 28px}
+.team-head{font-size:1.6rem;margin:64px 0 28px;padding-top:18px;border-top:1px solid var(--rule)}
+.team-head:first-of-type{margin-top:0}
+.avatar{aspect-ratio:4/5;background:var(--stone);border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:3rem;color:var(--accent);margin-bottom:16px;transition:border-color .3s}
+.member:hover .avatar{border-color:var(--accent)}
+.member h3{font-size:1.3rem}
+.member p{color:var(--muted);font-size:.9rem}
+@media(max-width:900px){.team-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.team-grid{grid-template-columns:1fr}}
+.offices{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.offices h3{font-size:1.3rem;margin-bottom:8px}
+.offices p{color:var(--muted)}
+@media(max-width:640px){.offices{grid-template-columns:1fr}}
+.footnote{font-size:.8rem;color:var(--muted);margin-top:28px;max-width:70ch}
+
+/* ---- News ---- */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.chip{font:inherit;font-size:.88rem;background:none;border:1px solid var(--rule);color:var(--text);padding:9px 18px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-top:8px}
+.news-feature{display:block;text-decoration:none;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:48px 0;margin-bottom:56px}
+.news-feature time{font-size:.88rem;color:var(--muted)}
+.news-feature h2{font-size:clamp(1.9rem,4vw,3rem);max-width:22ch;margin:14px 0 18px;transition:color .25s}
+.news-feature:hover h2{color:var(--accent)}
+.news-feature .go{font-weight:600;color:var(--ink)}
+.status{font-size:.85rem;color:var(--muted);margin-bottom:12px}
+
+/* ---- Forms ---- */
+form{max-width:640px}
+.field{margin-bottom:22px}
+.field label,.check{display:block;font-size:.92rem;font-weight:500;color:var(--text)}
+.req{font-weight:400;color:var(--muted);font-size:.82rem}
+.field input,.field textarea{width:100%;margin-top:8px;padding:13px 14px;font:inherit;color:var(--text);background:var(--paper);border:1px solid #9aa3af;border-radius:0}
+.field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+[aria-invalid="true"]{border-color:#a3262a!important}
+.err{color:#a3262a;font-size:.86rem;margin-top:6px}
+.check{display:flex;gap:12px;align-items:flex-start;margin-bottom:22px;line-height:1.5;font-weight:400}
+.check input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+
+/* Make the hidden attribute always win over display rules (news filter, CMS swaps) */
+[hidden]{display:none!important}
+
+/* Review ratings (shown only when the customer gave a rating) */
+.stars{color:var(--accent);letter-spacing:.12em;font-size:1.05rem;margin-top:14px}
+
+/* ---- Single page additions ---- */
+nav.main a.on::after{transform:scaleX(1)}
+.cms-news{border-bottom:1px solid var(--rule);padding:22px 0}
+.cms-news summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:170px 1fr;gap:24px;align-items:baseline}
+.cms-news summary::-webkit-details-marker{display:none}
+.cms-news time{font-size:.88rem;color:var(--muted)}
+.cms-news h3{font-size:1.3rem}
+.cms-news .body{margin-top:18px;max-width:68ch;color:var(--muted)}
+.cms-news .body p{margin-bottom:14px}
+@media(max-width:680px){.cms-news summary{grid-template-columns:1fr;gap:6px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="wordmark" href="#top" aria-label="Panoramic Growth Equity, top of page">Panoramic<br><small>Growth Equity</small></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <nav class="main" id="mainNav" aria-label="Main"><ul>
+      <li><a href="#about" data-s="about">About us</a></li>
+      <li><a href="#approach" data-s="approach">Our approach</a></li>
+      <li><a href="#criteria" data-s="criteria">Investment criteria</a></li>
+      <li><a href="#funds" data-s="funds">Our funds</a></li>
+      <li><a href="#team" data-s="team">Team</a></li>
+      <li><a href="#news" data-s="news">News</a></li>
+      <li><a class="cta-head" href="#contact">Contact us</a></li>
+    </ul></nav>
+  </div>
+</header>
+<main id="main">
+
+
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="wrap">
+    <span class="eyebrow reveal">Growth capital for UK businesses</span>
+    <h1 id="hero-h" class="reveal">Partnership capital for ambitious UK companies.</h1>
+    <p class="lead reveal">We invest £2m–£8m in privately owned small and medium-sized businesses across a broad range of sectors. Our capital supports management buyouts, private floats and growth.</p>
+    <div class="btns reveal">
+      <a class="btn btn-solid" href="#criteria">Investment criteria</a>
+      <a class="btn btn-ghost" href="#contact">Start a conversation</a>
+    </div>
+    <dl class="facts">
+      <div class="reveal"><dt>Investment size</dt><dd>£2m–£8m</dd></div>
+      <div class="reveal"><dt>Founded</dt><dd>2009</dd></div>
+      <div class="reveal"><dt>Offices</dt><dd>Glasgow and London</dd></div>
+      <div class="reveal"><dt>Regulation</dt><dd>FCA authorised</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="services-h">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">What we do</span>
+      <h2 id="services-h">Three ways we work with owners and management teams.</h2>
+      <p class="lead">Each deal is shaped around the business and the people running it. We combine options where that fits the plan.</p>
+    </div>
+    <div class="services">
+      <article class="service reveal">
+        <span class="n">01</span>
+        <div><h3>Management buyouts</h3></div>
+        <div>
+          <p>Helping a management team buy the business it runs, so the company stays with the people who built it.</p>
+        </div>
+      </article>
+      <article class="service reveal">
+        <span class="n">02</span>
+        <div><h3>Private float</h3></div>
+        <div>
+          <p>Releasing value for shareholders who want liquidity, while the existing team keeps control of day-to-day decisions.</p>
+        </div>
+      </article>
+      <article class="service reveal">
+        <span class="n">03</span>
+        <div><h3>Growth capital</h3></div>
+        <div>
+          <p>Funding for organic expansion, acquisitions and replacement capital, with a flexible structure built around the business.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="feature" aria-label="Featured">
+  <div class="slot" role="img" aria-label="Placeholder for approved photograph"><span>Approved photograph, client to supply</span></div>
+  <div class="copy reveal">
+    <span class="eyebrow">Track record</span>
+    <h2>More than 30 investments since 2009.</h2>
+    <p>Our team has backed over 30 companies since we started Panoramic in 2009, and has invested in privately owned businesses for more than two decades.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="quotes-h">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Portfolio voices</span>
+      <h2 id="quotes-h">In their words.</h2>
+    </div>
+    <div class="quotes" id="homeQuotes">
+      <figure class="quote reveal">
+        <blockquote>“With Panoramic’s support, Edesix has successfully penetrated key target markets.”</blockquote>
+        <cite><strong>Richie McBride</strong>Co-Founder and Managing Director, Edesix</cite>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote>“Panoramic struck the perfect balance.”</blockquote>
+        <cite><strong>Dom Joseph</strong>Co-founder, Captify</cite>
+      </figure>
+      <figure class="quote reveal">
+        <blockquote>“Panoramic proved to be an invaluable partner.”</blockquote>
+        <cite><strong>Stuart Cooper</strong>Co-Founder and Managing Director, Solfex</cite>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div id="about">
+<section class="page-hero" aria-labelledby="about-title">
+  <div class="wrap">
+    <span class="eyebrow">Who we are</span>
+    <h2 id="about-title">About us</h2>
+    <p class="lead">An equity and debt investor in UK small and medium-sized businesses.</p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap split">
+  <div class="reveal prose">
+    <h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem);margin-bottom:24px">Founded in 2009 by three investors.</h2>
+    <p class="big">Stephen Campbell, David Wilson and Malcolm Kpedekpo set up Panoramic in 2009.</p>
+    <p>We invest between £2m and £8m in companies with turnover above £3m and the potential to grow, across a range of sectors.</p>
+    <p>Our capital is flexible. We invest in development capital, replacement capital and management buy-ins and buyouts.</p>
+    <p><a class="link" href="#criteria">Our investment criteria <span aria-hidden="true">→</span></a></p>
+  </div>
+  <div class="reveal">
+    <dl class="kv">
+      <div><dt>Founded</dt><dd>2009</dd></div>
+      <div><dt>Investment size</dt><dd>£2m–£8m</dd></div>
+      <div><dt>Company turnover</dt><dd>Above £3m</dd></div>
+      <div><dt>Team experience</dt><dd>Over fifty years, combined</dd></div>
+      <div><dt>Companies backed</dt><dd>50 since 2001, including more than 30 since 2009</dd></div>
+    </dl>
+    <p class="footnote">As published on the existing website. The relationship between the 2001 and 2009 figures needs client confirmation before launch.</p>
+    <!-- REVIEW: confirm wording for "50 companies since 2001" vs "over 30 since 2009" with client. One third-party source gives 2008 as founding year; official site says 2009. -->
+  </div>
+</div></section>
+
+</div>
+<div id="approach">
+<section class="page-hero" aria-labelledby="approach-title">
+  <div class="wrap">
+    <span class="eyebrow">Working with us</span>
+    <h2 id="approach-title">Our approach</h2>
+    <p class="lead">We invest between £2m and £8m in privately owned companies with high growth potential, across a broad range of sectors.</p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <div class="head reveal prose">
+    <p class="big">As entrepreneurs ourselves, we know first-hand what it takes to build a business, and we understand the challenges.</p>
+  </div>
+  <ol class="principles reveal"><li><div><h3>SME specialist</h3><p>We operate exclusively in the small and medium-sized business market.</p></div></li><li><div><h3>Partner owned and led</h3><p>A small, well-established team that makes decisions quickly and works without bureaucracy.</p></div></li><li><div><h3>Experience</h3><p>Over two decades of investing growth equity, with more than 50 transactions completed.</p></div></li><li><div><h3>Flexibility</h3><p>Unrestricted capital and a flexible approach to structuring each deal around the business.</p></div></li><li><div><h3>Partnership</h3><p>Hands-on advice and assistance for the management team.</p></div></li><li><div><h3>Deliverability</h3><p>A partner-led internal investment committee, backed by committed institutional capital.</p></div></li><li><div><h3>Pragmatic and straightforward</h3><p>Approachable, acting with integrity and keeping to our word.</p></div></li><li><div><h3>Active support</h3><p>We partner with you to grow the business, without running it day to day.</p></div></li></ol>
+  <!-- REVIEW: official page has an empty image above the principles list; replace with approved photography. -->
+</div></section>
+</div>
+<div id="criteria">
+<section class="page-hero" aria-labelledby="criteria-title">
+  <div class="wrap">
+    <span class="eyebrow">Investment criteria</span>
+    <h2 id="criteria-title">What we invest in, and what we don’t.</h2>
+    <p class="lead">Clear parameters, so owners and advisers can see quickly whether we are the right partner.</p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <dl class="kv reveal" style="margin-bottom:72px">
+    <div><dt>Investment need</dt><dd>£2m–£8m</dd></div>
+    <div><dt>Historic EBITDA</dt><dd>At least £50k</dd></div>
+    <div><dt>Company turnover</dt><dd>Above £3m</dd></div>
+    <div><dt>Location</dt><dd>UK companies</dd></div>
+  </dl>
+  <!-- REVIEW: minimum historic EBITDA shown as £50k on instruction from the client via Olvra. The current official site states £500k. Get written confirmation and compliance sign-off before this goes live, and update the live criteria at the same time. Also confirm the £3m turnover and £2m–£8m investment size still apply alongside a £50k EBITDA floor. Homepage also mentions revenues of £3m–£20m; the criteria page gives no upper limit. Confirm whether a revenue cap applies before showing one. -->
+  <div class="cols reveal">
+    <div><h2>What we invest in</h2><ul><li>UK companies with historic EBITDA of at least £50k</li><li>An investment need of £2m–£8m</li><li>MBOs, MBIs, EBOs and BIMBOs</li><li>Minority or majority stakes</li><li>Cash out and equity release for business owners</li><li>Secondary purchases</li><li>Any sector</li><li>Management teams focused on an exit</li><li>Replacement capital for retiring shareholders</li></ul></div>
+    <div class="no"><h2>What we don’t invest in</h2><ul><li>Listed companies and public-to-privates</li><li>Turnarounds</li><li>Lifestyle businesses</li><li>Start-ups</li></ul></div>
+  </div>
+</div></section>
+</div>
+<div id="funds">
+<section class="page-hero" aria-labelledby="funds-title">
+  <div class="wrap">
+    <span class="eyebrow">Who we are</span>
+    <h2 id="funds-title">Our funds</h2>
+    <p class="lead">Three funds, each backed by institutional capital and a growing base of repeat investors.</p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <div style="border-bottom:1px solid var(--rule)"><article class="fund reveal">
+  <div><h3>Panoramic Enterprise Capital Fund 1</h3></div>
+  <div><span class="lbl">Close</span><span class="val" style="font-size:1.05rem">Closed March 2010</span></div>
+  <div><span class="lbl">Fund size</span><span class="val">£34m</span></div>
+  <p>Oversubscribed. Could provide up to £3.5m to UK SMEs seeking growth capital. Invested in 9 businesses and has achieved a number of exits. Raised with the support of the Enterprise Capital Funds programme, run by the British Business Bank.</p></article><article class="fund reveal">
+  <div><h3>Panoramic Growth Fund 2</h3></div>
+  <div><span class="lbl">Close</span><span class="val" style="font-size:1.05rem">Closed April 2016</span></div>
+  <div><span class="lbl">Fund size</span><span class="val">£65m</span></div>
+  <p>Oversubscribed, and all Fund 1 investors reinvested. Could provide up to £5m to UK SMEs seeking growth capital. Mainly institutional capital, with the flexibility to invest in development capital, replacement capital and management buy-ins and buyouts.</p></article><article class="fund reveal">
+  <div><h3>Panoramic SME Fund 3</h3></div>
+  <div><span class="lbl">Close</span><span class="val" style="font-size:1.05rem">First close March 2023, final close July 2023</span></div>
+  <div><span class="lbl">Fund size</span><span class="val">£100m</span></div>
+  <p>Oversubscribed, with existing investors from Funds 1 and 2 continuing to back Panoramic. Can provide £2m–£8m to UK SMEs, across development capital, replacement capital and management buy-ins and buyouts.</p></article></div>
+  <p class="footnote">Fund sizes and dates as published on the existing website. Third-party sources report different total assets under management; the client should confirm whether a combined figure is shown.</p>
+  <!-- REVIEW: official site gives July 2023 for the Fund 3 final close; some press reports say August 2023. Confirm. No total AUM figure is shown because none is published on the official site. -->
+</div></section>
+</div>
+<div id="team">
+<section class="page-hero" aria-labelledby="team-title">
+  <div class="wrap">
+    <span class="eyebrow">Who we are</span>
+    <h2 id="team-title">Investment team</h2>
+    <p class="lead">A small, partner-led team, working with management teams from first meeting to completion.</p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+<div id="teamDynamic"><h2 class="team-head">Partners</h2><div class="team-grid"><article class="member reveal">
+  <div class="avatar" role="img" aria-label="Photograph of Stephen Campbell to be supplied">SC</div>
+  <h3>Stephen Campbell</h3><p>Investment Partner</p></article><article class="member reveal">
+  <div class="avatar" role="img" aria-label="Photograph of David Wilson to be supplied">DW</div>
+  <h3>David Wilson</h3><p>Investment Partner</p></article><article class="member reveal">
+  <div class="avatar" role="img" aria-label="Photograph of Malcolm Kpedekpo to be supplied">MK</div>
+  <h3>Malcolm Kpedekpo</h3><p>Investment Partner</p></article><article class="member reveal">
+  <div class="avatar" role="img" aria-label="Photograph of David Atkinson to be supplied">DA</div>
+  <h3>David Atkinson</h3><p>Investment Partner</p></article></div><h2 class="team-head">Investment team</h2><div class="team-grid"><article class="member reveal">
+  <div class="avatar" role="img" aria-label="Photograph of Jake Wilson to be supplied">JW</div>
+  <h3>Jake Wilson</h3><p>Senior Investment Manager</p></article><article class="member reveal">
+  <div class="avatar" role="img" aria-label="Photograph of Katie Ford to be supplied">KF</div>
+  <h3>Katie Ford</h3><p>Senior Investment Manager</p></article><article class="member reveal">
+  <div class="avatar" role="img" aria-label="Photograph of Sam Straughan to be supplied">SS</div>
+  <h3>Sam Straughan</h3><p>Senior Investment Manager</p></article><article class="member reveal">
+  <div class="avatar" role="img" aria-label="Photograph of Paul Lavery to be supplied">PL</div>
+  <h3>Paul Lavery</h3><p>Investment Manager</p></article></div><h2 class="team-head">Office</h2><div class="team-grid"><article class="member reveal">
+  <div class="avatar" role="img" aria-label="Photograph of Janette Thorburn to be supplied">JT</div>
+  <h3>Janette Thorburn</h3><p>Office Manager</p></article></div></div>
+<!-- REVIEW: names and titles taken from the official team page card text. Confirm: David Atkinson (page URL says Investment Director), Sam Straughan (link text says Investment Manager), spelling of Thorburn (URL uses Thornburn). Photographs, consent and biographies to be supplied; initials are placeholders. Individual profile pages are not built until approved biographies are provided. -->
+</div></section>
+</div>
+<div id="news">
+<section class="page-hero" aria-labelledby="news-title">
+  <div class="wrap">
+    <span class="eyebrow">News</span>
+    <h2 id="news-title">News and insights</h2>
+    <p class="lead">Recent transactions and announcements from the team.</p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap">
+  <div id="newsTools"><div class="chips" role="group" aria-label="Filter articles">
+    <button class="chip" data-filter="all" aria-pressed="true">All</button>
+    <button class="chip" data-filter="exit" aria-pressed="false">Exits</button>
+    <button class="chip" data-filter="mbo" aria-pressed="false">Management buyouts</button>
+  </div>
+  <p class="status" id="newsStatus" role="status" aria-live="polite">Showing 3 articles</p></div>
+  <div id="newsDynamic"><a class="news-feature reveal" href="https://pgequity.com/panoramic-successfully-exits-hooke-highways/" data-cat="exit" rel="noopener">
+  <time datetime="2024-11-26">26 November 2024</time><br><span class="tag">Exit</span>
+  <h2>Panoramic successfully exits Hooke Highways</h2><span class="go">Read the original article <span aria-hidden="true">→</span></span></a>
+  <div class="news-list"><a class="news-item reveal" href="https://pgequity.com/panoramic-backs-millercare-management-buy-out-to-drive-expansion-in-northwest-england/" data-cat="mbo" rel="noopener">
+  <time datetime="2024-09-04">4 September 2024</time><div><h3>Panoramic backs Millercare MBO to drive expansion</h3><span class="tag">Management buyout</span></div><span class="arrow" aria-hidden="true">→</span></a><a class="news-item reveal" href="https://pgequity.com/panoramic-supports-mbo-of-full-service-exhibition-contractor/" data-cat="mbo" rel="noopener">
+  <time datetime="2024-08-28">28 August 2024</time><div><h3>Panoramic supports MBO of full-service exhibition contractor</h3><span class="tag">Management buyout</span></div><span class="arrow" aria-hidden="true">→</span></a></div></div>
+  <!-- REVIEW: only the three headlines and dates published on the official homepage are used. Article text, images and the full archive must be supplied or approved by the client. Headline wording differs between the homepage heading and the URL slug for Millercare ("management buy-out ... northwest England"); confirm preferred wording. Entries currently link to the original articles on the existing site. Existing article URLs must be kept or redirected at migration. Categories are inferred from the headlines. -->
+</div></section>
+</div>
+<div id="contact">
+<section class="page-hero" aria-labelledby="contact-title">
+  <div class="wrap">
+    <span class="eyebrow">Contact us</span>
+    <h2 id="contact-title">Get in touch</h2>
+    <p class="lead">Tell us about your business and what you are looking to achieve.</p>
+  </div>
+</section>
+
+<section class="band"><div class="wrap split">
+  <div class="reveal">
+    <div class="offices" style="grid-template-columns:1fr">
+      <div><h2 style="font-size:1.6rem;margin-bottom:10px">Glasgow</h2>
+        <p>Suite 5, The Garment Factory<br>10 Montrose Street<br>Glasgow G1 1RE<br>
+        <a href="tel:+441413315100">0141 331 5100</a><br><a class="link" href="https://www.google.com/maps/search/?api=1&query=Suite+5+The+Garment+Factory+10+Montrose+Street+Glasgow+G1+1RE" rel="noopener">Get directions <span aria-hidden="true">→</span></a></p></div>
+      <div><h2 style="font-size:1.6rem;margin-bottom:10px">London</h2>
+        <p>Office 1, 1 Coldbath Square<br>Farringdon<br>London EC1R 5HL<br>
+        <a href="tel:+442071003715">020 7100 3715</a><br><a class="link" href="https://www.google.com/maps/search/?api=1&query=Office+1+1+Coldbath+Square+Farringdon+London+EC1R+5HL" rel="noopener">Get directions <span aria-hidden="true">→</span></a></p></div>
+    </div>
+    <p data-cms-email hidden><strong>Email:</strong> <a href="#"></a></p>
+    <!-- REVIEW: confirm which office is the headquarters and the main line. Email is set in Admin, Site settings. -->
+  </div>
+  <form id="contactForm" class="reveal" name="contact" method="POST" action="/.netlify/functions/contact" novalidate>
+    <h2 style="font-size:1.6rem;margin-bottom:24px">Send us a message</h2>
+    <p class="hp" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="field"><label for="name">Name <span class="req">(required)</span></label><input id="name" name="name" autocomplete="name" required aria-describedby="name-err"><p class="err" id="name-err" hidden></p></div>
+    <div class="field"><label for="email">Email <span class="req">(required)</span></label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err"><p class="err" id="email-err" hidden></p></div>
+    <div class="field"><label for="phone">Phone <span class="req">(required)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-err"><p class="err" id="phone-err" hidden></p></div>
+    <div class="field"><label for="message">Message <span class="req">(required)</span></label><textarea id="message" name="message" rows="6" required aria-describedby="message-err"></textarea><p class="err" id="message-err" hidden></p></div>
+    <label class="check"><input type="checkbox" name="updates"> I would like to receive news and updates.</label>
+    <div class="field">
+      <label class="check"><input type="checkbox" id="consent" name="consent" required aria-describedby="consent-err">
+      I consent to Panoramic Growth Equity (Fund Management) LLP using my name, email address and phone number to contact me about my enquiry. <span class="req">(required)</span></label>
+      <p class="err" id="consent-err" hidden></p>
+    </div>
+    <p class="err" id="formStatus" role="alert" hidden></p>
+    <button class="btn btn-solid" type="submit">Send message</button>
+    <!-- REVIEW: submissions go to a Netlify Function that saves the enquiry and sends emails through Brevo (keys held in Netlify environment variables). Client must approve this method, data retention and the privacy notice naming Brevo, Netlify and Google Firebase as processors. Consent wording is a placeholder: replace with the firm's approved text. The live form also asks for phone while its consent wording mentions only name and email; confirm. Bot protection is a honeypot; the live site uses a "not a robot" check. -->
+  </form>
+</div></section>
+
+<section class="band approach" aria-labelledby="complaints-h"><div class="wrap prose">
+  <h2 id="complaints-h" style="font-size:1.8rem;margin-bottom:18px">Complaints</h2>
+  <p>If you are dissatisfied with any aspect of our service, please tell us so that we can address your concerns promptly.</p>
+  <p>If you feel we have not resolved your complaint satisfactorily, you may refer it to the Financial Ombudsman Service, an independent body that arbitrates on complaints about financial products and services. A complaint must be referred within six months of the date of our final response.</p>
+  <p>Financial Ombudsman Service, Exchange Tower, Harbour Exchange Square, London E14 9SR.<br>
+  Freephone <a href="tel:08000234567">0800 023 4567</a> or <a href="tel:03001239123">0300 123 9123</a>.<br>
+  <a class="link" href="https://www.financial-ombudsman.org.uk" rel="noopener">financial-ombudsman.org.uk <span aria-hidden="true">→</span></a></p>
+  <!-- REVIEW: wording is a paraphrase. Compliance must supply or approve the final complaints text. Verify the Ombudsman details against its website before launch. -->
+</div></section>
+</div>
+</main>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><a class="wordmark" href="#top">Panoramic<br><small>Growth Equity</small></a>
+      <p style="margin-top:18px;max-width:34ch">Growth equity and debt for UK small and medium-sized businesses.</p></div>
+    <div><h4>Offices</h4><ul>
+      <li>Glasgow: Suite 5, The Garment Factory, 10 Montrose Street, Glasgow G1 1RE</li>
+      <li>London: Office 1, 1 Coldbath Square, Farringdon, London EC1R 5HL</li></ul></div>
+    <div><h4>Contact</h4><ul>
+      <li><a href="tel:+441413315100">0141 331 5100</a></li>
+      <li><a href="tel:+442071003715">020 7100 3715</a></li>
+      <li data-cms-email hidden><a href="#"></a></li>
+      <li><a href="https://www.linkedin.com/company/panoramic-growth-equity/" rel="noopener">LinkedIn</a></li></ul></div>
+    <div><h4>On this page</h4><ul>
+      <li><a href="#about">About us</a></li><li><a href="#funds">Our funds</a></li><li><a href="#team">Investment team</a></li><li><a href="#news">News</a></li></ul>
+      <!-- REVIEW: legal pages (privacy, cookies, terms, code of conduct, diversity and inclusion) must be added from the firm's approved text before launch. -->
+    </div>
+  </div>
+  <div class="legal">
+    <p>Panoramic Growth Equity (Fund Management) LLP is authorised and regulated by the Financial Conduct Authority.</p>
+    <p>&copy; 2026 Panoramic Growth Equity (Fund Management) LLP.</p>
+    <p>Independent design concept prepared by Olvra Systems Ltd. This is not the live website and has not been approved by Panoramic Growth Equity.</p>
+  </div>
+</div></footer>
+<script>
+(function(){
+  var menuBtn=document.getElementById('menuBtn'),nav=document.getElementById('mainNav');
+  function closeMenu(){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='Menu';}
+  menuBtn.addEventListener('click',function(){var o=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(o));menuBtn.textContent=o?'Close':'Menu';});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))closeMenu();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){closeMenu();menuBtn.focus();}});
+
+  // Scroll reveal
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+    // Highlight the current section in the menu
+    var links={};document.querySelectorAll('[data-s]').forEach(function(a){links[a.dataset.s]=a;});
+    var spy=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){Object.keys(links).forEach(function(k){links[k].classList.toggle('on',k===en.target.id);links[k].toggleAttribute('aria-current',k===en.target.id);});}});},{rootMargin:'-35% 0px -60% 0px'});
+    Object.keys(links).forEach(function(k){var s=document.getElementById(k);if(s)spy.observe(s);});
+  } else document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+
+  // News filter
+  var chips=document.querySelectorAll('.chip[data-filter]');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed',String(x===c));});
+    var f=c.dataset.filter,n=0;
+    document.querySelectorAll('#newsDynamic [data-cat]').forEach(function(i){var show=f==='all'||i.dataset.cat===f;i.hidden=!show;if(show)n++;});
+    var st=document.getElementById('newsStatus');if(st)st.textContent='Showing '+n+(n===1?' article':' articles');
+  });});
+
+  // Contact form
+  var f=document.getElementById('contactForm');if(!f)return;
+  var rules={
+    name:function(v){return v.trim().length>=2||'Please enter your name.';},
+    email:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||'Please enter a valid email address.';},
+    phone:function(v){return /^[+()\d][\d\s()+\-]{6,19}$/.test(v.trim())||'Please enter a valid phone number.';},
+    message:function(v){return v.trim().length>=10||'Please enter a message of at least 10 characters.';}
+  };
+  function show(el,msg){var e=document.getElementById(el.id+'-err');if(!e)return;
+    if(msg){e.textContent=msg;e.hidden=false;el.setAttribute('aria-invalid','true');}else{e.hidden=true;el.removeAttribute('aria-invalid');}}
+  Object.keys(rules).forEach(function(k){f.elements[k].addEventListener('blur',function(e){var r=rules[k](e.target.value);show(e.target,r===true?'':r);});});
+  function thanks(){
+    var d=document.createElement('div');d.className='prose reveal in';d.setAttribute('role','status');
+    d.innerHTML='<p class="big">We have received your enquiry.</p><p>You should receive a confirmation email shortly. Please wait for feedback from our team.</p>';
+    f.replaceWith(d);d.scrollIntoView({block:'center'});
+  }
+  if(/[?&]sent=1/.test(location.search)){thanks();return;}
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();var first=null;
+    Object.keys(rules).forEach(function(k){var el=f.elements[k],r=rules[k](el.value);show(el,r===true?'':r);if(r!==true&&!first)first=el;});
+    var c=f.elements['consent'];show(c,c.checked?'':'Please confirm your consent so that we can contact you.');
+    if(!c.checked&&!first)first=c;
+    if(first){first.focus();return;}
+    var st=document.getElementById('formStatus'),btn=f.querySelector('button[type=submit]');
+    st.hidden=true;btn.disabled=true;btn.textContent='Sending…';
+    fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+      name:f.elements['name'].value.trim(),email:f.elements['email'].value.trim(),phone:f.elements['phone'].value.trim(),
+      message:f.elements['message'].value.trim(),consent:true,updates:f.elements['updates'].checked,'bot-field':f.elements['bot-field'].value})})
+    .then(function(r){if(!r.ok)throw new Error('failed');thanks();})
+    .catch(function(){st.textContent='Sorry, your message could not be sent. Please try again, or call one of our offices.';st.hidden=false;btn.disabled=false;btn.textContent='Send message';});
+  });
+})();
+</script>
+<script type="module">
+// Admin-managed content (Firebase). If Firebase is unreachable, the built-in content stays as it is.
+const firebaseConfig = {
+  apiKey: "AIzaSyBXcnMwTgZQR0aifZZKYpUhQ8Hs7VnM9sc", authDomain: "newsapp-f60d0.firebaseapp.com", projectId: "newsapp-f60d0",
+  storageBucket: "newsapp-f60d0.firebasestorage.app", messagingSenderId: "168996551336", appId: "1:168996551336:web:c89b0fe4ee3c08edb8a09d"
+};
+const B = 'https://www.gstatic.com/firebasejs/10.14.1/';
+let FS, db;
+try {
+  const [A, F] = await Promise.all([import(B + 'firebase-app.js'), import(B + 'firebase-firestore.js')]);
+  FS = F; db = F.getFirestore(A.initializeApp(firebaseConfig));
+} catch { FS = null; }
+if (FS) {
+  const published = async c => (await FS.getDocs(FS.query(FS.collection(db, c), FS.where('status', '==', 'published')))).docs.map(d => ({ id: d.id, ...d.data() }));
+  const fmt = d => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) if (v != null && v !== false) e.setAttribute(k, v); for (const c of kids.flat()) if (c != null) e.append(c.nodeType ? c : document.createTextNode(String(c))); return e; };
+  const safe = fn => fn().catch(() => {});
+
+  safe(async () => {
+    const s = await FS.getDoc(FS.doc(db, 'settings', 'site')); const em = s.exists() && s.data().contactEmail;
+    if (em && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) document.querySelectorAll('[data-cms-email]').forEach(n => { const a = n.querySelector('a'); a.href = 'mailto:' + em; a.textContent = em; n.hidden = false; });
+  });
+
+  const quotes = document.getElementById('homeQuotes');
+  if (quotes) safe(async () => {
+    const items = (await published('reviews')).filter(r => r.featured).slice(0, 3); if (!items.length) return;
+    quotes.replaceChildren(...items.map(r => h('figure', { class: 'quote' }, h('blockquote', {}, '“' + r.quote + '”'),
+      (Number.isInteger(r.rating) && r.rating >= 1 && r.rating <= 5) ? h('p', { class: 'stars', role: 'img', 'aria-label': 'Rated ' + r.rating + ' out of 5' }, '★'.repeat(r.rating) + '☆'.repeat(5 - r.rating)) : null,
+      h('cite', {}, r.imageUrl ? h('img', { src: r.imageUrl, alt: r.imageAlt || '', loading: 'lazy', style: 'width:56px;height:56px;object-fit:cover;display:block;margin-bottom:12px' }) : null,
+        h('strong', {}, r.person), [r.role, r.company].filter(Boolean).join(', ')))));
+  });
+
+  const dyn = document.getElementById('newsDynamic');
+  if (dyn) safe(async () => {
+    const items = (await published('news')).sort((a, b) => b.date.localeCompare(a.date)); if (!items.length) return;
+    const tools = document.getElementById('newsTools'); if (tools) tools.hidden = true;
+    dyn.replaceChildren(...items.map(a => h('details', { class: 'cms-news' },
+      h('summary', {}, h('time', { datetime: a.date }, fmt(a.date)), h('div', {}, h('h3', {}, a.title), a.category ? h('span', { class: 'tag' }, a.category) : null)),
+      h('div', { class: 'body' }, a.imageUrl ? h('img', { src: a.imageUrl, alt: a.imageAlt || '', style: 'max-width:100%;height:auto;margin-bottom:18px' }) : null,
+        ...String(a.body || a.summary || '').split(/\n\s*\n/).map(p => h('p', {}, p))))));
+  });
+
+  const team = document.getElementById('teamDynamic');
+  if (team) safe(async () => {
+    const people = await published('team'); if (!people.length) return;
+    team.replaceChildren(...['Partners', 'Investment team', 'Office'].filter(g => people.some(p => p.group === g)).flatMap(g => [
+      h('h3', { class: 'team-head' }, g),
+      h('div', { class: 'team-grid' }, people.filter(p => p.group === g).sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.name.localeCompare(b.name)).map(p =>
+        h('article', { class: 'member' },
+          p.imageUrl ? h('img', { src: p.imageUrl, alt: p.imageAlt || p.name, loading: 'lazy', style: 'width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:16px' })
+                     : h('div', { class: 'avatar', 'aria-hidden': 'true' }, p.name.split(' ').map(w => w[0]).slice(0, 2).join('')),
+          h('h3', {}, p.name), h('p', {}, p.role), p.bio ? h('p', { style: 'margin-top:10px' }, p.bio) : null)))]));
+  });
+}
+</script>
+</body>
+</html>
