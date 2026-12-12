@@ -1,4 +1,4 @@
-import { firebaseConfig, isConfigured } from './firebase-config.js?v=4';
+import { firebaseConfig, isConfigured } from './firebase-config.js?v=5';
 
 const $ = (s, r = document) => r.querySelector(s);
 function h(tag, attrs = {}, ...kids) {
@@ -103,22 +103,30 @@ async function main() {
     $('#side').classList.remove('open');
     document.querySelectorAll('#side button[data-v]').forEach(b => b.toggleAttribute('aria-current', b.dataset.v === v) || (b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
     document.querySelectorAll('#side button[data-v]').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-    if (SCHEMAS[v]) showList(v); else ({ overview: showOverview, settings: showSettings, audit: showAudit, enquiries: showEnquiries })[v]();
+    const screens = { overview: showOverview, settings: showSettings, audit: showAudit, enquiries: showEnquiries };
+    const run = SCHEMAS[v] ? () => showList(v) : screens[v];
+    Promise.resolve().then(run).catch(x => main.replaceChildren(h('h2', {}, 'Something went wrong'), h('p', { class: 'err', role: 'alert' }, (x.code || x.message || 'Unknown error') + '. Reload the page and try again.')));
     main.focus();
   }
 
   // ---------- Overview ----------
   async function showOverview() {
     main.replaceChildren(h('h2', {}, 'Overview'), h('p', {}, 'Loading…'));
-    const cards = [];
+    const cards = [], problems = [];
     for (const c of Object.keys(SCHEMAS)) {
-      const docs = (await FS.getDocs(FS.collection(db, c))).docs.map(d => d.data());
-      cards.push(h('div', { class: 'card' }, h('b', {}, docs.filter(d => d.status === 'published').length), SCHEMAS[c].label + ' published',
-        h('br'), h('small', {}, docs.filter(d => d.status !== 'published').length + ' drafts')));
+      try {
+        const docs = (await FS.getDocs(FS.collection(db, c))).docs.map(d => d.data());
+        cards.push(h('div', { class: 'card' }, h('b', {}, docs.filter(d => d.status === 'published').length), SCHEMAS[c].label + ' published',
+          h('br'), h('small', {}, docs.filter(d => d.status !== 'published').length + ' drafts')));
+      } catch (x) { problems.push(SCHEMAS[c].label + ': ' + (x.code || x.message || 'error')); }
     }
     try { const n = (await FS.getDocs(FS.collection(db, 'enquiries'))).docs.filter(d => d.data().status === 'new').length;
-      cards.push(h('div', { class: 'card' }, h('b', {}, n), 'New enquiries')); } catch {}
+      cards.push(h('div', { class: 'card' }, h('b', {}, n), 'New enquiries')); }
+    catch (x) { problems.push('Enquiries: ' + (x.code || x.message || 'error')); }
     main.replaceChildren(h('h2', {}, 'Overview'), h('div', { class: 'cards' }, cards),
+      problems.length ? h('div', { class: 'err', role: 'alert' }, h('strong', {}, 'Some content could not be loaded.'),
+        h('ul', {}, problems.map(p => h('li', {}, p))),
+        h('p', {}, 'Usually this means the latest security rules are not deployed to this Firebase project, or your account is missing a role. See docs/ADMIN-SETUP.md.')) : null,
       h('p', { class: 'help' }, role === 'admin' ? 'You can publish, unpublish and delete content.' : 'You can create and edit drafts. An administrator publishes them.'));
   }
 
@@ -126,7 +134,9 @@ async function main() {
   async function showList(coll) {
     const S = SCHEMAS[coll];
     main.replaceChildren(h('h2', {}, S.label), h('p', {}, 'Loading…'));
-    const snap = await FS.getDocs(FS.collection(db, coll));
+    let snap;
+    try { snap = await FS.getDocs(FS.collection(db, coll)); }
+    catch (x) { return main.replaceChildren(h('h2', {}, S.label), h('p', { class: 'err', role: 'alert' }, 'Could not load ' + S.label.toLowerCase() + ' (' + (x.code || 'error') + '). Deploy the latest security rules, then reload.')); }
     const rows = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.updatedAt?.toMillis?.() || 0) - (a.updatedAt?.toMillis?.() || 0));
     const q = h('input', { type: 'search', placeholder: 'Search' }), f = h('select', {}, ['all', 'published', 'draft'].map(x => h('option', { value: x }, x === 'all' ? 'All statuses' : x)));
     const tbody = h('tbody');
@@ -309,7 +319,9 @@ async function main() {
 
   // ---------- Audit ----------
   async function showAudit() {
-    const snap = await FS.getDocs(FS.query(FS.collection(db, 'auditLog'), FS.orderBy('ts', 'desc'), FS.limit(50)));
+    let snap;
+    try { snap = await FS.getDocs(FS.query(FS.collection(db, 'auditLog'), FS.orderBy('ts', 'desc'), FS.limit(50))); }
+    catch (x) { return main.replaceChildren(h('h2', {}, 'Audit log'), h('p', { class: 'err', role: 'alert' }, 'Could not load the audit log (' + (x.code || 'error') + ').')); }
     main.replaceChildren(h('h2', {}, 'Audit log'), h('div', { class: 'tablewrap' }, h('table', {}, h('thead', {}, h('tr', {}, ['When', 'Who', 'Action', 'Item'].map(x => h('th', {}, x)))),
       h('tbody', {}, snap.docs.map(d => { const a = d.data(); return h('tr', {}, h('td', {}, a.ts?.toDate?.().toLocaleString('en-GB') || ''), h('td', {}, a.email), h('td', {}, a.action), h('td', {}, a.coll + ': ' + a.title)); })))));
   }
