@@ -215,7 +215,7 @@ def approach():
 
 
 def criteria():
-    yes = ["UK companies with historic EBITDA of at least £500k", "An investment need of £2m–£8m",
+    yes = ["UK companies with historic EBITDA of at least £50k", "An investment need of £2m–£8m",
            "MBOs, MBIs, EBOs and BIMBOs", "Minority or majority stakes",
            "Cash out and equity release for business owners", "Secondary purchases", "Any sector",
            "Management teams focused on an exit", "Replacement capital for retiring shareholders"]
@@ -227,11 +227,11 @@ def criteria():
 <section class="band"><div class="wrap">
   <dl class="kv reveal" style="margin-bottom:72px">
     <div><dt>Investment need</dt><dd>£2m–£8m</dd></div>
-    <div><dt>Historic EBITDA</dt><dd>At least £500k</dd></div>
+    <div><dt>Historic EBITDA</dt><dd>At least £50k</dd></div>
     <div><dt>Company turnover</dt><dd>Above £3m</dd></div>
     <div><dt>Location</dt><dd>UK companies</dd></div>
   </dl>
-  <!-- REVIEW: homepage mentions revenues of £3m–£20m; the criteria page gives no upper limit. Confirm whether a revenue cap applies before showing one. -->
+  <!-- REVIEW: minimum historic EBITDA shown as £50k on instruction from the client via Olvra. The current official site states £500k. Get written confirmation and compliance sign-off before this goes live, and update the live criteria at the same time. Also confirm the £3m turnover and £2m–£8m investment size still apply alongside a £50k EBITDA floor. Homepage also mentions revenues of £3m–£20m; the criteria page gives no upper limit. Confirm whether a revenue cap applies before showing one. -->
   <div class="cols reveal">
     <div><h2>What we invest in</h2><ul>{y}</ul></div>
     <div class="no"><h2>What we don’t invest in</h2><ul>{n}</ul></div>
@@ -239,7 +239,7 @@ def criteria():
 </div></section>
 """ + cta("Ready to unlock your business potential?", "Get in touch to start a conversation about your plans.")
     write("investment-criteria", "Investment criteria | Panoramic Growth Equity",
-          "Panoramic’s investment criteria: UK companies with at least £500k EBITDA, seeking £2m–£8m, in any sector. See what we do and do not invest in.",
+          "Panoramic’s investment criteria: UK companies with at least £50k EBITDA, seeking £2m–£8m, in any sector. See what we do and do not invest in.",
           "/investment-criteria/", body)
 
 
