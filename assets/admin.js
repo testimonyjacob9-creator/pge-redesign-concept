@@ -1,5 +1,15 @@
-import { firebaseConfig, isConfigured } from './firebase-config.js?v=8';
+import { firebaseConfig, isConfigured } from './firebase-config.js?v=9';
 
+const BUILD = '9';
+function showBanner(msg) {
+  let b = document.getElementById('errBanner');
+  if (!b) { b = document.createElement('div'); b.id = 'errBanner'; b.setAttribute('role', 'alert');
+    b.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#a3262a;color:#fff;padding:10px 14px;font-size:.9rem;z-index:99';
+    document.body.append(b); }
+  b.textContent = 'Error: ' + msg + ' (build ' + BUILD + ')';
+}
+window.addEventListener('error', e => showBanner(e.message));
+window.addEventListener('unhandledrejection', e => showBanner((e.reason && (e.reason.message || e.reason.code)) || String(e.reason)));
 const $ = (s, r = document) => r.querySelector(s);
 function h(tag, attrs = {}, ...kids) {
   const e = document.createElement(tag);
@@ -85,7 +95,7 @@ async function main() {
     $('#login').hidden = !!u; $('#app').hidden = !u;
     if (!u) return;
     try { const s = await FS.getDoc(FS.doc(db, 'users', u.uid)); role = s.exists() ? s.data().role : null; } catch {}
-    $('#who').textContent = u.email + (role ? ' (' + role + ')' : '');
+    $('#who').textContent = u.email + (role ? ' (' + role + ')' : '') + ' · build ' + BUILD;
     if (!['admin', 'editor'].includes(role)) {
       $('#side').replaceChildren();
       main.replaceChildren(h('h2', {}, 'No access'), h('p', {}, 'Your account has not been given an admin role. Ask an administrator, then sign in again.'),
