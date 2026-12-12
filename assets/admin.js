@@ -1,4 +1,4 @@
-import { firebaseConfig, isConfigured } from './firebase-config.js?v=6';
+import { firebaseConfig, isConfigured } from './firebase-config.js?v=7';
 
 const $ = (s, r = document) => r.querySelector(s);
 function h(tag, attrs = {}, ...kids) {
@@ -49,6 +49,9 @@ const SCHEMAS = {
     ['consent', 'Written consent to publish this testimonial (and photograph, if any) has been obtained', 'check', { help: 'Required before publishing. Only add genuine testimonials from real clients.' }],
     ['consentNote', 'Where the consent is recorded (e.g. email date or file reference)', 'text', { max: 200 }]] }
 };
+
+// Every field gets an options object, so checkboxes without extra settings don't crash the editor.
+for (const sc of Object.values(SCHEMAS)) sc.fields = sc.fields.map(f => [f[0], f[1], f[2], f[3] || {}]);
 
 async function main() {
   if (!isConfigured) { $('#setup').hidden = false; $('#setup p').textContent += ' Loaded project: ' + firebaseConfig.projectId + '.'; return; }
