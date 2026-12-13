@@ -168,11 +168,6 @@ def about():
     <!-- REVIEW: confirm wording for "50 companies since 2001" vs "over 30 since 2009" with client. One third-party source gives 2008 as founding year; official site says 2009. -->
   </div>
 </div></section>
-
-<section class="band approach"><div class="wrap">
-  <div class="head reveal"><span class="eyebrow">Offices</span><h2>Glasgow and London.</h2></div>
-  <!-- REVIEW: confirm which office is the headquarters and which number is the main line. -->
-</div></section>
 """ + cta()
     write("who-we-are/about-us", "About us | Panoramic Growth Equity",
           "About Panoramic Growth Equity, an equity and debt investor in global small and medium-sized businesses, founded in 2009.",
@@ -370,7 +365,7 @@ def contact():
 </div></section>
 """
     write("apply", "Apply now | Panoramic Growth Equity",
-          "Apply to Panoramic Growth Equity, or send us a message about your business from our Glasgow or London office.",
+          "Apply to Panoramic Growth Equity, or send us a message about your business.",
           "/apply/", body)
 
 
