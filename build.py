@@ -67,7 +67,7 @@ def footer():
     <div class="fgrid">
       <div>
         <a class="wordmark" href="/">Panoramic<br><small>Growth Equity</small></a>
-        <p style="margin-top:18px;max-width:34ch">Growth equity and debt for UK small and medium-sized businesses.</p>
+        <p style="margin-top:18px;max-width:34ch">Growth equity and debt for global small and medium-sized businesses.</p>
       </div>
       <div>
         <h4>Offices</h4>
@@ -123,7 +123,7 @@ def hero(eyebrow, h1, lead):
 
 
 def cta(title="We are looking for management teams with growth ambitions.",
-        text="If you run or lead a UK business and want to discuss your options, we would like to hear from you."):
+        text="If you run or lead a global business and want to discuss your options, we would like to hear from you."):
     return f"""<section class="closing" aria-labelledby="cta-h">
   <div class="wrap reveal">
     <span class="eyebrow" style="color:#d6ece9">Get in touch</span>
@@ -146,14 +146,14 @@ def write(path, title, desc, active, body):
 # ---------- Pages ----------
 def home():
     main = open("src/home-main.html", encoding="utf-8").read()
-    write("", "Panoramic Growth Equity | UK Growth Capital and Buyout Funding",
-          "Panoramic Growth Equity invests £2m–£8m in privately owned UK small and medium-sized businesses, through management buyouts, private floats and growth capital.",
+    write("", "Panoramic Growth Equity | Global Growth Capital and Buyout Funding",
+          "Panoramic Growth Equity invests £2m–£8m in privately owned global small and medium-sized businesses, through management buyouts, private floats and growth capital.",
           "/", main)
 
 
 def about():
     body = hero("Who we are", "About us",
-                "An equity and debt investor in UK small and medium-sized businesses.") + """
+                "An equity and debt investor in global small and medium-sized businesses.") + """
 <section class="band"><div class="wrap split">
   <div class="reveal prose">
     <h2 style="font-size:clamp(1.9rem,3.4vw,2.6rem);margin-bottom:24px">Founded in 2009 by three investors.</h2>
@@ -185,7 +185,7 @@ def about():
 </div></section>
 """ + cta()
     write("who-we-are/about-us", "About us | Panoramic Growth Equity",
-          "About Panoramic Growth Equity, an equity and debt investor in UK small and medium-sized businesses, founded in 2009.",
+          "About Panoramic Growth Equity, an equity and debt investor in global small and medium-sized businesses, founded in 2009.",
           "/who-we-are/about-us/", body)
 
 
@@ -212,12 +212,12 @@ def approach():
 </div></section>
 """ + cta()
     write("our-approach", "Our approach | Panoramic Growth Equity",
-          "Panoramic invests £2m–£8m in high-growth, privately owned UK SMEs. A partner-led team that supports management without running the business day to day.",
+          "Panoramic invests £2m–£8m in high-growth, privately owned global SMEs. A partner-led team that supports management without running the business day to day.",
           "/our-approach/", body)
 
 
 def criteria():
-    yes = ["UK companies with historic EBITDA of at least £50k", "An investment need of £2m–£8m",
+    yes = ["Global companies with historic EBITDA of at least £50k", "An investment need of £2m–£8m",
            "MBOs, MBIs, EBOs and BIMBOs", "Minority or majority stakes",
            "Cash out and equity release for business owners", "Secondary purchases", "Any sector",
            "Management teams focused on an exit", "Replacement capital for retiring shareholders"]
@@ -231,7 +231,7 @@ def criteria():
     <div><dt>Investment need</dt><dd>£2m–£8m</dd></div>
     <div><dt>Historic EBITDA</dt><dd>At least £50k</dd></div>
     <div><dt>Company turnover</dt><dd>Above £3m</dd></div>
-    <div><dt>Location</dt><dd>UK companies</dd></div>
+    <div><dt>Location</dt><dd>Global companies</dd></div>
   </dl>
   <!-- REVIEW: minimum historic EBITDA shown as £50k on instruction from the client via Olvra. The current official site states £500k. Get written confirmation and compliance sign-off before this goes live, and update the live criteria at the same time. Also confirm the £3m turnover and £2m–£8m investment size still apply alongside a £50k EBITDA floor. Homepage also mentions revenues of £3m–£20m; the criteria page gives no upper limit. Confirm whether a revenue cap applies before showing one. -->
   <div class="cols reveal">
@@ -241,18 +241,18 @@ def criteria():
 </div></section>
 """ + cta("Ready to unlock your business potential?", "Get in touch to start a conversation about your plans.")
     write("investment-criteria", "Investment criteria | Panoramic Growth Equity",
-          "Panoramic’s investment criteria: UK companies with at least £50k EBITDA, seeking £2m–£8m, in any sector. See what we do and do not invest in.",
+          "Panoramic’s investment criteria: global companies with at least £50k EBITDA, seeking £2m–£8m, in any sector. See what we do and do not invest in.",
           "/investment-criteria/", body)
 
 
 def funds():
     rows = [
         ("Panoramic Enterprise Capital Fund 1", "Closed March 2010", "£34m",
-         "Oversubscribed. Could provide up to £3.5m to UK SMEs seeking growth capital. Invested in 9 businesses and has achieved a number of exits. Raised with the support of the Enterprise Capital Funds programme, run by the British Business Bank."),
+         "Oversubscribed. Could provide up to £3.5m to global SMEs seeking growth capital. Invested in 9 businesses and has achieved a number of exits. Raised with the support of the Enterprise Capital Funds programme, run by the British Business Bank."),
         ("Panoramic Growth Fund 2", "Closed April 2016", "£65m",
-         "Oversubscribed, and all Fund 1 investors reinvested. Could provide up to £5m to UK SMEs seeking growth capital. Mainly institutional capital, with the flexibility to invest in development capital, replacement capital and management buy-ins and buyouts."),
+         "Oversubscribed, and all Fund 1 investors reinvested. Could provide up to £5m to global SMEs seeking growth capital. Mainly institutional capital, with the flexibility to invest in development capital, replacement capital and management buy-ins and buyouts."),
         ("Panoramic SME Fund 3", "First close March 2023, final close July 2023", "£100m",
-         "Oversubscribed, with existing investors from Funds 1 and 2 continuing to back Panoramic. Can provide £2m–£8m to UK SMEs, across development capital, replacement capital and management buy-ins and buyouts."),
+         "Oversubscribed, with existing investors from Funds 1 and 2 continuing to back Panoramic. Can provide £2m–£8m to global SMEs, across development capital, replacement capital and management buy-ins and buyouts."),
     ]
     r = "".join(f"""<article class="fund reveal">
   <div><h3>{n}</h3></div>
@@ -268,7 +268,7 @@ def funds():
 </div></section>
 """ + cta("Calling ambitious businesses.", "We are looking for inspiring management teams to work with on their growth ambitions.")
     write("who-we-are/our-funds", "Our funds | Panoramic Growth Equity",
-          "Panoramic’s three funds: Enterprise Capital Fund 1 (£34m), Growth Fund 2 (£65m) and SME Fund 3 (£100m), investing in UK SMEs.",
+          "Panoramic’s three funds: Enterprise Capital Fund 1 (£34m), Growth Fund 2 (£65m) and SME Fund 3 (£100m), investing in global SMEs.",
           "/who-we-are/our-funds/", body)
 
 
@@ -299,7 +299,7 @@ def team():
 </div></section>
 """ + cta("Meet the team over a conversation.", "Tell us about your business, and we will tell you whether we can help.")
     write("who-we-are/investment-team", "Investment team | Panoramic Growth Equity",
-          "Meet the Panoramic Growth Equity investment team: partners and investment managers working with UK SME management teams.",
+          "Meet the Panoramic Growth Equity investment team: partners and investment managers working with global SME management teams.",
           "/who-we-are/investment-team/", body)
 
 
