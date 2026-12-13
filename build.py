@@ -338,6 +338,7 @@ def contact():
   <form id="contactForm" class="reveal" name="contact" method="POST" action="/.netlify/functions/contact" novalidate>
     <h2 style="font-size:1.6rem;margin-bottom:24px">Apply here</h2>
     <p class="hp" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div id="formFields">
     {field("name", "Name", 'autocomplete="name"')}
     {field("email", "Email", 'type="email" autocomplete="email"')}
     {field("phone", "Phone", 'type="tel" autocomplete="tel"')}
@@ -348,11 +349,13 @@ def contact():
       I consent to Panoramic Growth Equity (Fund Management) LLP using my name, email address and phone number to contact me about my enquiry. <span class="req">(required)</span></label>
       <p class="err" id="consent-err" hidden></p>
     </div>
+    </div>
     <p class="err" id="formStatus" role="alert" hidden></p>
     <button class="btn btn-solid" type="submit">Send message</button>
     <!-- REVIEW: submissions go to a Netlify Function that saves the enquiry and sends emails through Brevo (keys held in Netlify environment variables). Client must approve this method, data retention and the privacy notice naming Brevo, Netlify and Google Firebase as processors. Consent wording is a placeholder: replace with the firm's approved text. The live form also asks for phone while its consent wording mentions only name and email; confirm. Bot protection is a honeypot; the live site uses a "not a robot" check. -->
   </form>
 </div></section>
+<script type="module" src="/assets/apply-form.js?v=1"></script>
 
 <section class="band approach" aria-labelledby="complaints-h"><div class="wrap prose">
   <h2 id="complaints-h" style="font-size:1.8rem;margin-bottom:18px">Complaints</h2>

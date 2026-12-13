@@ -237,3 +237,8 @@ form{max-width:640px}
 
 /* Review ratings (shown only when the customer gave a rating) */
 .stars{color:var(--accent);letter-spacing:.12em;font-size:1.05rem;margin-top:14px}
+.field select{width:100%;margin-top:8px;padding:13px 14px;font:inherit;color:var(--text);background:var(--paper);border:1px solid #9aa3af;border-radius:0}
+.field select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+fieldset.field{border:0;padding:0;min-width:0}
+fieldset.field legend{font-size:.92rem;font-weight:500;color:var(--text);margin-bottom:10px;padding:0}
+fieldset.field .check{margin-bottom:10px}

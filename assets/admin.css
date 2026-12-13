@@ -32,5 +32,16 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left
 @media(max-width:800px){.layout{grid-template-columns:1fr}nav#side{display:none;border-right:0;border-bottom:1px solid var(--rule)}nav#side.open{display:block}}
 @media(min-width:801px){#navToggle{display:none}}
 
+/* Apply form builder */
+.qcard{background:#fff;border:1px solid var(--rule);padding:18px;margin-bottom:12px}
+.qhead{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+label.inline{display:flex;align-items:center}
+.qbtns,.qadd{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.qadd label{margin:0;min-width:220px}
+.qadd{margin-top:8px}
+.qpreview .field{margin-bottom:18px}.qpreview .check{display:flex;align-items:flex-start;gap:10px;font-weight:400}
+.qpreview fieldset{border:0;padding:0}.qpreview legend{font-size:.9rem;font-weight:500;margin-bottom:8px}
+.qpreview .req{font-weight:400;color:#5a6474;font-size:.82rem}.qpreview .err{color:var(--err)}
+h3{font-size:1.05rem;color:var(--ink)}
+
 /* Make the hidden attribute always win over display rules */
 [hidden]{display:none!important}

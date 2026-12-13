@@ -43,3 +43,10 @@ Redeploy after changing environment variables. The inbox can also be changed any
 ## 7. Before real visitors use the form
 Test only with your own addresses until the client has approved: the confirmation wording, the privacy notice
 (naming Brevo, Netlify and Google Firebase), data retention, and using the firm's own verified sender address.
+
+## 7. Apply form builder
+Admin, **Apply form** lets an administrator add, reorder and remove the questions on the public Apply page
+(short answer, paragraph, email, phone, number, date, dropdown, multiple choice, tick boxes, single tick box),
+mark each as required, and edit the consent wording and button text. Name and Email are always included.
+The form is stored in `settings/applyForm`; answers are saved on each enquiry and shown in Admin, Enquiries.
+After pulling this change, deploy the updated rules once: `firebase deploy --only firestore:rules`.

@@ -1,6 +1,7 @@
 import { firebaseConfig, isConfigured } from './firebase-config.js?v=9';
+import { TYPES, HAS_OPTIONS, MAX_FIELDS, cleanConfig, renderForm } from './form-render.js?v=1';
 
-const BUILD = '9';
+const BUILD = '10';
 function showBanner(msg) {
   let b = document.getElementById('errBanner');
   if (!b) { b = document.createElement('div'); b.id = 'errBanner'; b.setAttribute('role', 'alert');
@@ -106,7 +107,7 @@ async function main() {
   });
 
   // ---------- Navigation ----------
-  const views = () => [['overview', 'Overview'], ['news', 'News'], ['team', 'Team'], ['portfolio', 'Portfolio'], ['reviews', 'Reviews'], ['enquiries', 'Enquiries'], ['settings', 'Site settings'],
+  const views = () => [['overview', 'Overview'], ['news', 'News'], ['team', 'Team'], ['portfolio', 'Portfolio'], ['reviews', 'Reviews'], ['enquiries', 'Enquiries'], ['applyform', 'Apply form'], ['settings', 'Site settings'],
     ...(role === 'admin' ? [['audit', 'Audit log']] : [])];
   function buildNav() {
     const side = $('#side'); side.replaceChildren(...views().map(([k, l]) => h('button', { 'data-v': k, onclick: () => go(k) }, l)),
@@ -117,7 +118,7 @@ async function main() {
     $('#side').classList.remove('open');
     document.querySelectorAll('#side button[data-v]').forEach(b => b.toggleAttribute('aria-current', b.dataset.v === v) || (b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')));
     document.querySelectorAll('#side button[data-v]').forEach(b => b.dataset.v === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-    const screens = { overview: showOverview, settings: showSettings, audit: showAudit, enquiries: showEnquiries };
+    const screens = { overview: showOverview, settings: showSettings, audit: showAudit, enquiries: showEnquiries, applyform: showApplyForm };
     const run = SCHEMAS[v] ? () => showList(v) : screens[v];
     Promise.resolve().then(run).catch(x => main.replaceChildren(h('h2', {}, 'Something went wrong'), h('p', { class: 'err', role: 'alert' }, (x.code || x.message || 'Unknown error') + '. Reload the page and try again.')));
     main.focus();
@@ -299,8 +300,8 @@ async function main() {
     q.addEventListener('input', draw); f.addEventListener('change', draw); draw();
     const csvCell = v => { v = String(v ?? ''); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
     const exportCsv = async () => {
-      const head = ['Received', 'Name', 'Email', 'Phone', 'Message', 'Status', 'Notes'];
-      const body = rows.map(r => [r.createdAt?.toDate?.().toISOString() || '', r.name, r.email, r.phone, r.message, r.status, r.notes].map(csvCell).join(','));
+      const head = ['Received', 'Name', 'Email', 'Phone', 'Message', 'Other answers', 'Status', 'Notes'];
+      const body = rows.map(r => [r.createdAt?.toDate?.().toISOString() || '', r.name, r.email, r.phone, r.message, (r.answers || []).filter(a => !['name', 'email', 'phone', 'message', 'updates'].includes(a.id)).map(a => a.label + ': ' + a.value).join(' | '), r.status, r.notes].map(csvCell).join(','));
       const url = URL.createObjectURL(new Blob([[head.map(csvCell).join(','), ...body].join('\n')], { type: 'text/csv' }));
       const a = h('a', { href: url, download: 'enquiries.csv' }); document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
       await audit('export enquiries', 'enquiries', 'all', rows.length + ' rows');
@@ -320,6 +321,7 @@ async function main() {
       row('Received', e.createdAt?.toDate?.().toLocaleString('en-GB') || ''), row('Name', e.name || ''),
       row('Email', h('a', { href: 'mailto:' + (e.email || '') }, e.email || '')), row('Phone', h('a', { href: 'tel:' + (e.phone || '') }, e.phone || '')),
       row('Wants news and updates', e.updates ? 'Yes' : 'No'),
+      ...(Array.isArray(e.answers) ? e.answers.filter(a => !['name', 'email', 'phone', 'message', 'updates'].includes(a.id)).map(a => row(a.label, a.value || '(blank)')) : []),
       h('p', {}, h('strong', {}, 'Message:')), h('p', { style: 'white-space:pre-wrap;margin-bottom:20px' }, e.message || ''),
       err, h('label', {}, 'Status', status), h('label', {}, 'Internal notes (never shown to the enquirer)', notes),
       h('div', { class: 'actions' },
@@ -332,6 +334,87 @@ async function main() {
           try { await FS.deleteDoc(ref); await audit('delete enquiry', 'enquiries', id, e.name); toast('Deleted'); showEnquiries(); }
           catch (x) { err.textContent = 'Could not delete (' + (x.code || 'error') + ').'; err.hidden = false; } } }, 'Delete') : null,
         h('button', { class: 'btn ghost', onclick: showEnquiries }, 'Back'))));
+  }
+
+  // ---------- Apply form builder ----------
+  async function showApplyForm() {
+    const ref = FS.doc(db, 'settings', 'applyForm'); let cfg = cleanConfig(null);
+    try { const s = await FS.getDoc(ref); if (s.exists() && s.data().json) cfg = cleanConfig(JSON.parse(s.data().json)); } catch {}
+    const canEdit = role === 'admin';
+    const err = h('div', { class: 'err', role: 'alert', hidden: true });
+    const say = m => { err.textContent = m; err.hidden = false; err.scrollIntoView({ block: 'nearest' }); };
+    const list = h('div', { class: 'qlist' }), preview = h('div', { class: 'qpreview', inert: true });
+    const consent = h('textarea', { rows: 3, maxlength: 600 }), submit = h('input', { type: 'text', maxlength: 40 });
+    const newId = () => 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    const drawPreview = () => renderForm(preview, cfg);
+    const move = (i, d) => { const j = i + d; if (j < 0 || j >= cfg.fields.length) return; [cfg.fields[i], cfg.fields[j]] = [cfg.fields[j], cfg.fields[i]]; drawList(); drawPreview(); };
+
+    function drawList() {
+      list.replaceChildren(...cfg.fields.map((f, i) => {
+        const label = h('input', { type: 'text', maxlength: 200, value: f.label }); label.addEventListener('input', () => { f.label = label.value; drawPreview(); });
+        const type = h('select', { disabled: !!f.fixed }, TYPES.map(([k, l]) => h('option', { value: k, selected: k === f.type }, l)));
+        type.addEventListener('change', () => { f.type = type.value; if (HAS_OPTIONS.includes(f.type) && !(f.options || []).length) f.options = ['Option 1', 'Option 2']; drawList(); drawPreview(); });
+        const req = h('input', { type: 'checkbox', checked: !!f.required, disabled: !!f.fixed }); req.addEventListener('change', () => { f.required = req.checked; drawPreview(); });
+        let opts = null;
+        if (HAS_OPTIONS.includes(f.type)) {
+          const ta = h('textarea', { rows: 4 }); ta.value = (f.options || []).join('\n');
+          ta.addEventListener('input', () => { f.options = ta.value.split('\n').map(x => x.trim()).filter(Boolean); drawPreview(); });
+          opts = h('label', {}, 'Choices (one per line)', ta);
+        }
+        return h('div', { class: 'qcard' },
+          h('div', { class: 'qhead' }, h('strong', {}, 'Question ' + (i + 1)), f.fixed ? h('span', { class: 'badge' }, 'Always included') : null),
+          h('label', {}, 'Question', label),
+          h('label', {}, 'Answer type', type),
+          opts,
+          h('label', { class: 'inline' }, req, 'Required' + (f.fixed ? ' (cannot be changed)' : '')),
+          canEdit ? h('div', { class: 'qbtns' },
+            h('button', { class: 'btn ghost', type: 'button', disabled: i === 0, 'aria-label': 'Move question ' + (i + 1) + ' up', onclick: () => move(i, -1) }, 'Move up'),
+            h('button', { class: 'btn ghost', type: 'button', disabled: i === cfg.fields.length - 1, 'aria-label': 'Move question ' + (i + 1) + ' down', onclick: () => move(i, 1) }, 'Move down'),
+            !f.fixed ? h('button', { class: 'btn danger', type: 'button', onclick: () => { if (!confirm('Remove this question?')) return; cfg.fields.splice(i, 1); drawList(); drawPreview(); } }, 'Remove') : null) : null);
+      }));
+    }
+    const addType = h('select', {}, TYPES.map(([k, l]) => h('option', { value: k }, l)));
+    const addBtn = h('button', { class: 'btn', type: 'button', onclick: () => {
+      if (cfg.fields.length >= MAX_FIELDS) return say('A form can have up to ' + MAX_FIELDS + ' questions.');
+      const t = addType.value, f = { id: newId(), type: t, label: 'Untitled question', required: false };
+      if (HAS_OPTIONS.includes(t)) f.options = ['Option 1', 'Option 2'];
+      cfg.fields.push(f); err.hidden = true; drawList(); drawPreview();
+      list.lastElementChild.querySelector('input[type=text]').select();
+    } }, 'Add question');
+
+    async function save() {
+      if (!canEdit) return say('Only an administrator can change the form.');
+      cfg.consentText = consent.value; cfg.submitLabel = submit.value;
+      const bad = [];
+      cfg.fields.forEach((f, i) => {
+        if (!String(f.label).trim()) bad.push('Question ' + (i + 1) + ' needs wording.');
+        if (HAS_OPTIONS.includes(f.type) && (f.options || []).length < 2) bad.push('"' + f.label + '" needs at least two choices.');
+      });
+      if (!consent.value.trim()) bad.push('The consent wording cannot be empty.');
+      if (bad.length) return say(bad.join(' '));
+      const clean = cleanConfig(cfg);
+      try {
+        await FS.setDoc(ref, { json: JSON.stringify(clean), updatedAt: FS.serverTimestamp(), updatedBy: user.email }, { merge: true });
+        await audit('update apply form', 'settings', 'applyForm', clean.fields.length + ' questions');
+        cfg = clean; err.hidden = true; toast('Form saved. It is live on the Apply page.'); drawList(); drawPreview();
+      } catch (x) { say('Could not save (' + (x.code || 'error') + '). ' + (x.code === 'permission-denied' ? 'Deploy the latest security rules and check your account has the admin role.' : '')); }
+    }
+    const reset = () => { if (!confirm('Replace the form with the original questions? Nothing is saved until you press Save.')) return; cfg = cleanConfig(null); consent.value = cfg.consentText; submit.value = cfg.submitLabel; drawList(); drawPreview(); };
+
+    consent.value = cfg.consentText; submit.value = cfg.submitLabel;
+    consent.addEventListener('input', () => { cfg.consentText = consent.value; drawPreview(); });
+    submit.addEventListener('input', () => { cfg.submitLabel = submit.value; });
+    drawList(); drawPreview();
+    main.replaceChildren(h('h2', {}, 'Apply form'),
+      h('p', { class: 'help' }, 'Add, reorder and remove the questions people answer on the Apply page, like a Google Form. Name and Email are always included so we can reply. Changes go live when you press Save.'),
+      !canEdit ? h('p', { class: 'err' }, 'Only an administrator can change the form. You can view it here.') : null,
+      err, h('fieldset', { disabled: !canEdit, style: 'border:0' }, list,
+        canEdit ? h('div', { class: 'qadd' }, h('label', {}, 'New question type', addType), addBtn) : null,
+        h('div', { class: 'editor', style: 'margin-top:16px' },
+          h('label', {}, 'Consent tick box wording (always shown and required)', consent),
+          h('label', {}, 'Submit button text', submit)),
+        canEdit ? h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'button', onclick: save }, 'Save form'), h('button', { class: 'btn ghost', type: 'button', onclick: reset }, 'Reset to original')) : null),
+      h('h3', { style: 'margin:28px 0 10px' }, 'Preview (what visitors will see)'), h('div', { class: 'editor' }, preview));
   }
 
   // ---------- Audit ----------

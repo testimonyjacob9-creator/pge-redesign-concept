@@ -21,15 +21,16 @@ service cloud.firestore {
       allow create: if isEditor() && request.resource.data.uid == request.auth.uid;
       allow update, delete: if false;
     }
-    // Contact form submissions: anyone can create a valid one; only staff can read or update; only admins delete.
+    // Apply form submissions (the questions are set in Admin, Apply form): anyone can create a valid one; only staff can read or update; only admins delete.
     match /enquiries/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['name','email','phone','message','consent','updates','status','createdAt','source'])
-        && request.resource.data.keys().hasAll(['name','email','phone','message','consent','status','createdAt'])
+      allow create: if request.resource.data.keys().hasOnly(['name','email','phone','message','consent','updates','status','createdAt','source','answers'])
+        && request.resource.data.keys().hasAll(['name','email','consent','status','createdAt'])
         && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 100
         && request.resource.data.email is string && request.resource.data.email.size() <= 200
         && request.resource.data.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]{2,}$')
-        && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
-        && request.resource.data.message is string && request.resource.data.message.size() >= 10 && request.resource.data.message.size() <= 5000
+        && (!('phone' in request.resource.data) || (request.resource.data.phone is string && request.resource.data.phone.size() <= 30))
+        && (!('message' in request.resource.data) || (request.resource.data.message is string && request.resource.data.message.size() <= 5000))
+        && (!('answers' in request.resource.data) || (request.resource.data.answers is list && request.resource.data.answers.size() <= 40))
         && request.resource.data.consent == true
         && request.resource.data.status == 'new'
         && request.resource.data.createdAt is timestamp;
