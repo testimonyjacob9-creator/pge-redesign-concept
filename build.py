@@ -202,7 +202,7 @@ def approach():
 
 
 def criteria():
-    yes = ["Global companies with historic EBITDA of at least £50k", "An investment need of £2m–£8m",
+    yes = ["Global companies with historic EBITDA of at least £50k", "An investment need of £2m–£100m",
            "MBOs, MBIs, EBOs and BIMBOs", "Minority or majority stakes",
            "Cash out and equity release for business owners", "Secondary purchases", "Any sector",
            "Management teams focused on an exit", "Replacement capital for retiring shareholders"]
@@ -213,7 +213,7 @@ def criteria():
                 "Clear parameters, so owners and advisers can see quickly whether we are the right partner.") + f"""
 <section class="band"><div class="wrap">
   <dl class="kv reveal" style="margin-bottom:72px">
-    <div><dt>Investment need</dt><dd>£2m–£8m</dd></div>
+    <div><dt>Investment need</dt><dd>£2m–£100m</dd></div>
     <div><dt>Historic EBITDA</dt><dd>At least £50k</dd></div>
     <div><dt>Company turnover</dt><dd>Above £3m</dd></div>
     <div><dt>Location</dt><dd>Global companies</dd></div>
@@ -226,7 +226,7 @@ def criteria():
 </div></section>
 """ + cta("Ready to unlock your business potential?", "Get in touch to start a conversation about your plans.")
     write("investment-criteria", "Investment criteria | Panoramic Growth Equity",
-          "Panoramic’s investment criteria: global companies with at least £50k EBITDA, seeking £2m–£8m, in any sector. See what we do and do not invest in.",
+          "Panoramic’s investment criteria: global companies with at least £50k EBITDA, seeking £2m–£100m, in any sector. See what we do and do not invest in.",
           "/investment-criteria/", body)
 
 
