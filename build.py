@@ -336,7 +336,7 @@ def contact():
     <!-- REVIEW: confirm which office is the headquarters and the main line. Email is set in Admin, Site settings. -->
   </div>
   <form id="contactForm" class="reveal" name="contact" method="POST" action="/.netlify/functions/contact" novalidate>
-    <h2 style="font-size:1.6rem;margin-bottom:24px">Send us a message</h2>
+    <h2 style="font-size:1.6rem;margin-bottom:24px">Apply here</h2>
     <p class="hp" aria-hidden="true"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
     {field("name", "Name", 'autocomplete="name"')}
     {field("email", "Email", 'type="email" autocomplete="email"')}
@@ -365,7 +365,7 @@ def contact():
 </div></section>
 """
     write("apply", "Apply now | Panoramic Growth Equity",
-          "Apply to Panoramic Growth Equity, or send us a message about your business.",
+          "Apply to Panoramic Growth Equity and tell us about your business.",
           "/apply/", body)
 
 
