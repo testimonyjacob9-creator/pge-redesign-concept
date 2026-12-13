@@ -70,17 +70,8 @@ def footer():
         <p style="margin-top:18px;max-width:34ch">Growth equity and debt for global small and medium-sized businesses.</p>
       </div>
       <div>
-        <h4>Offices</h4>
-        <ul>
-          <li>Glasgow: Suite 5, The Garment Factory, 10 Montrose Street, Glasgow G1 1RE</li>
-          <li>London: Office 1, 1 Coldbath Square, Farringdon, London EC1R 5HL</li>
-        </ul>
-      </div>
-      <div>
         <h4>Contact</h4>
         <ul>
-          <li><a href="tel:+441413315100">0141 331 5100</a></li>
-          <li><a href="tel:+442071003715">020 7100 3715</a></li>
           <li data-cms-email hidden><a href="#"></a></li>
           <!-- REVIEW: general enquiries email is set in Admin, Site settings. The earlier address came from a third-party directory and is unverified. -->
           <li><a href="https://www.linkedin.com/company/panoramic-growth-equity/">LinkedIn</a></li>
@@ -180,10 +171,6 @@ def about():
 
 <section class="band approach"><div class="wrap">
   <div class="head reveal"><span class="eyebrow">Offices</span><h2>Glasgow and London.</h2></div>
-  <div class="offices reveal">
-    <div><h3>Glasgow</h3><p>Suite 5, The Garment Factory<br>10 Montrose Street<br>Glasgow G1 1RE<br><a href="tel:+441413315100">0141 331 5100</a></p></div>
-    <div><h3>London</h3><p>Office 1, 1 Coldbath Square<br>Farringdon<br>London EC1R 5HL<br><a href="tel:+442071003715">020 7100 3715</a></p></div>
-  </div>
   <!-- REVIEW: confirm which office is the headquarters and which number is the main line. -->
 </div></section>
 """ + cta()
@@ -341,8 +328,6 @@ def news():
 
 
 def contact():
-    gl = "https://www.google.com/maps/search/?api=1&query=Suite+5+The+Garment+Factory+10+Montrose+Street+Glasgow+G1+1RE"
-    lo = "https://www.google.com/maps/search/?api=1&query=Office+1+1+Coldbath+Square+Farringdon+London+EC1R+5HL"
     field = lambda i, label, extra="", tag="input": (
         f'<div class="field"><label for="{i}">{label} <span class="req">(required)</span></label>'
         + (f'<textarea id="{i}" name="{i}" rows="6" required aria-describedby="{i}-err"></textarea>' if tag == "textarea"
@@ -352,14 +337,6 @@ def contact():
                 "Tell us about your business and what you are looking to achieve.") + f"""
 <section class="band"><div class="wrap split">
   <div class="reveal">
-    <div class="offices" style="grid-template-columns:1fr">
-      <div><h2 style="font-size:1.6rem;margin-bottom:10px">Glasgow</h2>
-        <p>Suite 5, The Garment Factory<br>10 Montrose Street<br>Glasgow G1 1RE<br>
-        <a href="tel:+441413315100">0141 331 5100</a><br><a class="link" href="{gl}" rel="noopener">Get directions <span aria-hidden="true">→</span></a></p></div>
-      <div><h2 style="font-size:1.6rem;margin-bottom:10px">London</h2>
-        <p>Office 1, 1 Coldbath Square<br>Farringdon<br>London EC1R 5HL<br>
-        <a href="tel:+442071003715">020 7100 3715</a><br><a class="link" href="{lo}" rel="noopener">Get directions <span aria-hidden="true">→</span></a></p></div>
-    </div>
     <p data-cms-email hidden><strong>Email:</strong> <a href="#"></a></p>
     <!-- REVIEW: confirm which office is the headquarters and the main line. Email is set in Admin, Site settings. -->
   </div>
