@@ -44,6 +44,8 @@
   .preview { background: #fff4d6; color: #5c4400; font-size: .8rem; text-align: center; padding: 8px 16px; }
 
   /* Header */
+  .concept-bar { background: var(--ink); color: #dfe5ee; font-size: .75rem; line-height: 1.4; text-align: center; padding: 8px 16px; letter-spacing: .01em; }
+  @media (max-width: 720px) { .concept-bar { font-size: .68rem; padding: 7px 10px; } }
   header.site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; background: var(--paper); border-bottom: 1px solid var(--rule); }
   .bar { display: flex; align-items: center; justify-content: space-between; height: 76px; }
   .wordmark { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; color: var(--ink); text-decoration: none; letter-spacing: .01em; }
@@ -260,6 +262,7 @@ nav.main a.on::after{transform:scaleX(1)}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="concept-bar" role="note">Independent design concept prepared by Olvra Systems Ltd. This is not the live website and has not been approved by Panoramic Growth Equity.</div>
 <header class="site">
   <div class="wrap bar">
     <a class="wordmark" href="#top" aria-label="Panoramic Growth Equity, top of page">Panoramic<br><small>Growth Equity</small></a>
@@ -588,7 +591,6 @@ nav.main a.on::after{transform:scaleX(1)}
   <div class="legal">
     <p>Panoramic Growth Equity (Fund Management) LLP is authorised and regulated by the Financial Conduct Authority.</p>
     <p>&copy; 2026 Panoramic Growth Equity (Fund Management) LLP.</p>
-    <p>Independent design concept prepared by Olvra Systems Ltd. This is not the live website and has not been approved by Panoramic Growth Equity.</p>
   </div>
 </div></footer>
 <script>

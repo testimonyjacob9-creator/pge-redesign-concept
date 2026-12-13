@@ -100,7 +100,6 @@ def footer():
     <div class="legal">
       <p>Panoramic Growth Equity (Fund Management) LLP is authorised and regulated by the Financial Conduct Authority.</p>
       <p>&copy; 2026 Panoramic Growth Equity (Fund Management) LLP.</p>
-      <p>Independent design concept prepared by Olvra Systems Ltd. This is not the live website and has not been approved by Panoramic Growth Equity.</p>
     </div>
   </div>
 </footer>
@@ -135,8 +134,12 @@ def cta(title="We are looking for management teams with growth ambitions.",
 """
 
 
+BAR = '<div class="concept-bar" role="note">Independent design concept prepared by Olvra Systems Ltd. This is not the live website and has not been approved by Panoramic Growth Equity.</div>\n'
+
+
 def write(path, title, desc, active, body):
-    html = head(title, desc) + header(active) + f'<main id="main">\n{body}</main>\n' + footer()
+    bar = BAR if path == "" else ""  # concept notice shown on the home page only
+    html = head(title, desc) + bar + header(active) + f'<main id="main">\n{body}</main>\n' + footer()
     out = os.path.join(path, "index.html") if path else "index.html"
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     open(out, "w", encoding="utf-8").write(html)
