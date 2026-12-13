@@ -141,7 +141,7 @@ def write(path, title, desc, active, body):
 def home():
     main = open("src/home-main.html", encoding="utf-8").read()
     write("", "Panoramic Growth Equity | Global Growth Capital and Buyout Funding",
-          "Panoramic Growth Equity invests £2m–£8m in privately owned global small and medium-sized businesses, through management buyouts, private floats and growth capital.",
+          "Panoramic Growth Equity invests £2m–£100m in privately owned global small and medium-sized businesses, through management buyouts, private floats and growth capital.",
           "/", main)
 
 
@@ -159,7 +159,7 @@ def about():
   <div class="reveal">
     <dl class="kv">
       <div><dt>Founded</dt><dd>2009</dd></div>
-      <div><dt>Investment size</dt><dd>£2m–£8m</dd></div>
+      <div><dt>Investment size</dt><dd>£2m–£100m</dd></div>
       <div><dt>Company turnover</dt><dd>Above £3m</dd></div>
       <div><dt>Team experience</dt><dd>Over fifty years, combined</dd></div>
       <div><dt>Companies backed</dt><dd>50 since 2001, including more than 30 since 2009</dd></div>
@@ -197,7 +197,7 @@ def approach():
 </div></section>
 """ + cta()
     write("our-approach", "Our approach | Panoramic Growth Equity",
-          "Panoramic invests £2m–£8m in high-growth, privately owned global SMEs. A partner-led team that supports management without running the business day to day.",
+          "Panoramic invests £2m–£100m in high-growth, privately owned global SMEs. A partner-led team that supports management without running the business day to day.",
           "/our-approach/", body)
 
 
@@ -218,7 +218,7 @@ def criteria():
     <div><dt>Company turnover</dt><dd>Above £3m</dd></div>
     <div><dt>Location</dt><dd>Global companies</dd></div>
   </dl>
-  <!-- REVIEW: minimum historic EBITDA shown as £50k on instruction from the client via Olvra. The current official site states £500k. Get written confirmation and compliance sign-off before this goes live, and update the live criteria at the same time. Also confirm the £3m turnover and £2m–£8m investment size still apply alongside a £50k EBITDA floor. Homepage also mentions revenues of £3m–£20m; the criteria page gives no upper limit. Confirm whether a revenue cap applies before showing one. -->
+  <!-- REVIEW: minimum historic EBITDA shown as £50k on instruction from the client via Olvra. The current official site states £500k. Get written confirmation and compliance sign-off before this goes live, and update the live criteria at the same time. Also confirm the £3m turnover and £2m–£100m investment size still apply alongside a £50k EBITDA floor. Homepage also mentions revenues of £3m–£20m; the criteria page gives no upper limit. Confirm whether a revenue cap applies before showing one. -->
   <div class="cols reveal">
     <div><h2>What we invest in</h2><ul>{y}</ul></div>
     <div class="no"><h2>What we don’t invest in</h2><ul>{n}</ul></div>
@@ -237,7 +237,7 @@ def funds():
         ("Panoramic Growth Fund 2", "Closed April 2016", "£65m",
          "Oversubscribed, and all Fund 1 investors reinvested. Could provide up to £5m to global SMEs seeking growth capital. Mainly institutional capital, with the flexibility to invest in development capital, replacement capital and management buy-ins and buyouts."),
         ("Panoramic SME Fund 3", "First close March 2023, final close July 2023", "£100m",
-         "Oversubscribed, with existing investors from Funds 1 and 2 continuing to back Panoramic. Can provide £2m–£8m to global SMEs, across development capital, replacement capital and management buy-ins and buyouts."),
+         "Oversubscribed, with existing investors from Funds 1 and 2 continuing to back Panoramic. Can provide £2m–£100m to global SMEs, across development capital, replacement capital and management buy-ins and buyouts."),
     ]
     r = "".join(f"""<article class="fund reveal">
   <div><h3>{n}</h3></div>
