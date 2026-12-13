@@ -53,7 +53,7 @@ def header(active=""):
           <div class="sub" id="whoSub">{sub}</div>
         </li>
         {items}
-        <li><a class="cta-head" href="/contact-us/">Contact us</a></li>
+        <li><a class="cta-head" href="/apply/">Apply now</a></li>
       </ul>
     </nav>
   </div>
@@ -129,7 +129,7 @@ def cta(title="We are looking for management teams with growth ambitions.",
     <span class="eyebrow" style="color:#d6ece9">Get in touch</span>
     <h2 id="cta-h">{title}</h2>
     <p>{text}</p>
-    <a class="btn btn-solid" href="/contact-us/">Contact us</a>
+    <a class="btn btn-solid" href="/apply/">Apply now</a>
   </div>
 </section>
 """
@@ -345,7 +345,7 @@ def contact():
         + (f'<textarea id="{i}" name="{i}" rows="6" required aria-describedby="{i}-err"></textarea>' if tag == "textarea"
            else f'<input id="{i}" name="{i}" {extra} required aria-describedby="{i}-err">')
         + f'<p class="err" id="{i}-err" hidden></p></div>')
-    body = hero("Contact us", "Get in touch",
+    body = hero("Apply now", "Get in touch",
                 "Tell us about your business and what you are looking to achieve.") + f"""
 <section class="band"><div class="wrap split">
   <div class="reveal">
@@ -389,13 +389,13 @@ def contact():
   <!-- REVIEW: wording is a paraphrase. Compliance must supply or approve the final complaints text. Verify the Ombudsman details against its website before launch. -->
 </div></section>
 """
-    write("contact-us", "Contact us | Panoramic Growth Equity",
-          "Contact Panoramic Growth Equity at our Glasgow or London office, or send us a message about your business.",
-          "/contact-us/", body)
+    write("apply", "Apply now | Panoramic Growth Equity",
+          "Apply to Panoramic Growth Equity, or send us a message about your business from our Glasgow or London office.",
+          "/apply/", body)
 
 
 def thanks():
-    body = hero("Contact us", "Thank you", "Your message has been sent.") + """
+    body = hero("Apply now", "Thank you", "Your message has been sent.") + """
 <section class="band"><div class="wrap prose">
   <p class="big">We have received your enquiry.</p>
   <p>You should receive a confirmation email shortly. Please wait for feedback from our team.</p>
@@ -403,7 +403,7 @@ def thanks():
   <p><a class="link" href="/">Back to the homepage <span aria-hidden="true">→</span></a></p>
 </div></section>
 """
-    write("contact-us/thanks", "Thank you | Panoramic Growth Equity", "Your message has been sent.", "/contact-us/", body)
+    write("apply/thanks", "Thank you | Panoramic Growth Equity", "Your message has been sent.", "/apply/", body)
 
 
 def article():

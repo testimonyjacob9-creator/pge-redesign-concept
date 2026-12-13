@@ -74,7 +74,7 @@
     try{
       const r=await fetch(f.action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
       if(!r.ok)throw new Error('send failed');
-      location.href='/contact-us/thanks/';
+      location.href='/apply/thanks/';
     }catch{
       st.textContent='Sorry, your message could not be sent. Please try again, or call one of our offices.';
       st.hidden=false;btn.disabled=false;btn.textContent='Send message';

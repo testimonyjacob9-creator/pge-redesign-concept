@@ -17,7 +17,7 @@ exports.handler = async event => {
   const ct = String(event.headers['content-type'] || '').toLowerCase();
   const isForm = ct.includes('application/x-www-form-urlencoded');
   const finish = (code, body) => isForm
-    ? { statusCode: 303, headers: { Location: code === 200 ? '/contact-us/thanks/' : '/contact-us/?error=1' }, body: '' }
+    ? { statusCode: 303, headers: { Location: code === 200 ? '/apply/thanks/' : '/apply/?error=1' }, body: '' }
     : reply(code, body);
 
   let d;

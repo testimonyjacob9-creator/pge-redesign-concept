@@ -11,3 +11,9 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "no-cache, must-revalidate"
+
+# Old contact URL now lives at /apply/
+[[redirects]]
+  from = "/contact-us/*"
+  to = "/apply/:splat"
+  status = 301
