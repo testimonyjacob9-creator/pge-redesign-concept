@@ -102,11 +102,16 @@ def footer():
 
 
 def hero(eyebrow, h1, lead):
-    return f"""<section class="page-hero" aria-labelledby="page-h">
-  <div class="wrap">
-    <span class="eyebrow">{eyebrow}</span>
-    <h1 id="page-h">{h1}</h1>
-    <p class="lead">{lead}</p>
+    import zlib
+    n = zlib.crc32(h1.encode()) % 4 + 1  # which photo (see --photo-N in assets/styles.css)
+    return f"""<section class="page-hero has-photo" aria-labelledby="page-h">
+  <div class="hero-bg" aria-hidden="true"><div class="hero-slide s{n}"></div><div class="hero-shade"></div><div class="hero-grid"></div><span class="orb orb-a"></span></div>
+  <div class="wrap hero-inner">
+    <div class="glass page-panel">
+      <span class="eyebrow">{eyebrow}</span>
+      <h1 id="page-h">{h1}</h1>
+      <p class="lead">{lead}</p>
+    </div>
   </div>
 </section>
 """

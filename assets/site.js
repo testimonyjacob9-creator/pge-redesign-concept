@@ -42,3 +42,11 @@
     if(status) status.textContent='Showing '+n+(n===1?' article':' articles');
   }));
 })();
+
+// Hero: cursor spotlight on glass panels and gentle background parallax
+(function(){
+  const hero=document.querySelector('.hero, .page-hero.has-photo'); if(!hero||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const bg=hero.querySelector('.hero-bg'); let busy=false;
+  if(bg) addEventListener('scroll',()=>{ if(busy) return; busy=true; requestAnimationFrame(()=>{ bg.style.transform='translate3d(0,'+(Math.min(scrollY,900)*.12)+'px,0)'; busy=false; }); },{passive:true});
+  hero.querySelectorAll('.glass').forEach(g=>g.addEventListener('pointermove',e=>{ const r=g.getBoundingClientRect(); g.style.setProperty('--mx',(e.clientX-r.left)+'px'); g.style.setProperty('--my',(e.clientY-r.top)+'px'); }));
+})();
