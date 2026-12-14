@@ -351,3 +351,11 @@ fieldset.field .check{margin-bottom:10px}
   .hero .s1 { opacity: 1; } .page-hero.has-photo .hero-slide { opacity: 1; }
   .hero h1 .shine { background: none; color: #fff; -webkit-text-fill-color: #fff; }
 }
+
+/* Feature photo (replaces the old "client to supply" placeholder) */
+.slot.photo-feature { border: 0; padding: 0; background: #13263d; overflow: hidden; isolation: isolate; }
+.photo-feature .pf-img { position: absolute; inset: -4%; z-index: -1; background: var(--photo-2) center / cover; animation: kenburns 28s ease-in-out infinite alternate; }
+.photo-feature::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(8,18,32,.7), transparent 45%); }
+.slot.photo-feature .pf-chip { margin: 18px; padding: 10px 16px; font-size: .82rem; font-weight: 600; letter-spacing: .04em; color: #fff; border-radius: 999px;
+  background: rgba(10,22,38,.5); border: 1px solid var(--glass-line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+@media (prefers-reduced-motion: reduce) { .photo-feature .pf-img { animation: none; } }
