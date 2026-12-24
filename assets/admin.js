@@ -260,15 +260,16 @@ async function main() {
   async function showSettings() {
     const ref = FS.doc(db, 'settings', 'site'); let cur = {};
     try { cur = (await FS.getDoc(ref)).data() || {}; } catch {}
-    const contact = h('input', { type: 'email', value: cur.contactEmail || '' }), notify = h('input', { type: 'email', value: cur.notifyEmail || '' });
+    const contact = h('input', { type: 'email', value: cur.contactEmail || '' }), notify = h('input', { type: 'email', value: cur.notifyEmail || '' }), wa = h('input', { type: 'tel', value: cur.whatsappNumber || '', placeholder: '+1 416 273 0877' });
     const err = h('div', { class: 'err', role: 'alert', hidden: true });
     const say = m => { err.textContent = m; err.hidden = false; };
     main.replaceChildren(h('h2', {}, 'Site settings'),
       h('form', { class: 'editor', novalidate: true, onsubmit: async e => {
         e.preventDefault(); const c = contact.value.trim(), n = notify.value.trim();
         if ((c && !EMAIL_RE.test(c)) || (n && !EMAIL_RE.test(n))) return say('Enter valid email addresses.');
+        const wd = wa.value.replace(/\D/g, ''); if (wa.value.trim() && (wd.length < 8 || wd.length > 15)) return say('Enter a valid WhatsApp number with country code.');
         if (role !== 'admin') return say('Only an administrator can change settings.');
-        try { await FS.setDoc(ref, { contactEmail: c, notifyEmail: n, updatedAt: FS.serverTimestamp(), updatedBy: user.email }, { merge: true });
+        try { await FS.setDoc(ref, { contactEmail: c, notifyEmail: n, whatsappNumber: wd, updatedAt: FS.serverTimestamp(), updatedBy: user.email }, { merge: true });
           await audit('update settings', 'settings', 'site', 'emails'); err.hidden = true; toast('Saved'); }
         catch (x) { say('Could not save (' + (x.code || 'error') + '). ' + (x.code === 'permission-denied' ? 'Deploy the latest security rules and check your account has the admin role.' : '')); } } },
         err,
@@ -276,6 +277,8 @@ async function main() {
         h('p', { class: 'help' }, 'Displayed publicly in the footer and on the contact page.'),
         h('label', {}, 'Email that receives enquiries', notify),
         h('p', { class: 'help' }, 'New contact form enquiries are emailed here through Brevo. This setting is readable by site visitors through the public settings, so use a shared mailbox rather than a personal address.'),
+        h('label', {}, 'WhatsApp number (with country code)', wa),
+        h('p', { class: 'help' }, 'Used for the website WhatsApp button and the prefilled form messages. Leave blank to keep the default number.'),
         h('div', { class: 'actions' }, h('button', { class: 'btn', type: 'submit', disabled: role !== 'admin' }, 'Save'))));
   }
 

@@ -343,10 +343,24 @@
     document.querySelectorAll('.pge-reveal').forEach(function (e) { io.observe(e); });
   }
 
+
+  var FS_URL = 'https://firestore.googleapis.com/v1/projects/newsapp-f60d0/databases/(default)/documents/settings/site?key=AIzaSyBXcnMwTgZQR0aifZZKYpUhQ8Hs7VnM9sc';
+  function loadPhone() {
+    fetch(FS_URL).then(function (r) { return r.ok ? r.json() : null; }).then(function (doc) {
+      var v = doc && doc.fields && doc.fields.whatsappNumber && doc.fields.whatsappNumber.stringValue;
+      var n = (v || '').replace(/\D/g, '');
+      if (n.length < 8 || n.length > 15) return;
+      PHONE = n;
+      var a = document.querySelector('.pge-wa');
+      if (a) a.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent("Hi PGE! I'd like a quote.");
+    }).catch(function () {});
+  }
+
   function init() {
     hero();
     testimonials();
     waButton();
+    loadPhone();
     forms();
     var t = el('div', 'pge-toast');
     t.id = 'pgeToast';
