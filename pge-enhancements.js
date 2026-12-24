@@ -1,4 +1,4 @@
-/* pge-enhancements.js — WhatsApp float, form->WhatsApp, hero motion */
+/* pge-enhancements.js — testimonials, WhatsApp float, form->WhatsApp, hero motion */
 (function () {
   'use strict';
   var PHONE = '14162730877';
@@ -28,6 +28,33 @@
     h.querySelectorAll('h1, h2, p, .btn, a.btn, button').forEach(function (e) {
       e.classList.add('pge-reveal', 'pge-in');
     });
+  }
+
+  var DATA = [
+    {n:'Sarah M.', r:'Homeowner · Toronto', q:'They showed up when they said they would, quoted fairly, and the finish is flawless. Easily the smoothest renovation we have done.', c:'#385ea5', ini:'SM'},
+    {n:'Daniel K.', r:'Property Manager', q:'Three buildings, one crew, zero headaches. Communication is fast and the work is consistent every single time.', c:'#228b6e', ini:'DK'},
+    {n:'Amara O.', r:'Repeat Client', q:'I have referred them to family twice now. That is the highest compliment I can give — and both are still customers.', c:'#a85c3a', ini:'AO'},
+    {n:'Marco R.', r:'Small Business Owner', q:'They worked around our opening hours so we never lost a day of trade. Professional from the first call to the final walkthrough.', c:'#5c4a96', ini:'MR'},
+    {n:'Jenna T.', r:'New Build Client', q:'Clear pricing, no surprises on the invoice, and they cleaned up better than they found it. Already booked them for the next phase.', c:'#b3802e', ini:'JT'}
+  ];
+
+  function testimonials() {
+    if (document.getElementById('testimonials')) return;
+    var sec = el('section', 'pge-testi');
+    sec.id = 'testimonials';
+    sec.innerHTML = '<h2>What clients say</h2><div class="pge-grid"></div>';
+    var grid = sec.querySelector('.pge-grid');
+    DATA.forEach(function (t) {
+      var c = el('figure', 'pge-card pge-reveal');
+      c.style.margin = '0';
+      c.innerHTML = '<div class="pge-stars">★★★★★</div><blockquote>“' + t.q + '”</blockquote>'
+        + '<figcaption class="pge-who">'
+        + '<div aria-hidden="true" style="width:44px;height:44px;border-radius:50%;background:' + t.c + ';color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0">' + t.ini + '</div>'
+        + '<div><strong>' + t.n + '</strong><span>' + t.r + '</span></div></figcaption>';
+      grid.appendChild(c);
+    });
+    var f = document.querySelector('footer');
+    if (f) { f.parentNode.insertBefore(sec, f); } else { document.body.appendChild(sec); }
   }
 
   function waButton() {
@@ -81,6 +108,7 @@
 
   function init() {
     hero();
+    testimonials();
     waButton();
     forms();
     var t = el('div', 'pge-toast');
