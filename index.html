@@ -10,6 +10,28 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@400;600&family=Inter:wght@400;500;600&display=swap">
 <link rel="preload" as="image" href="https://images.unsplash.com/photo-1758518731296-20e24e58846f?auto=format&fit=crop&w=1600&q=70" fetchpriority="high">
 <link rel="stylesheet" href="/assets/styles.css">
+<style id="pge-styles">
+.pge-testi{max-width:var(--wrap);margin:0 auto;padding:clamp(56px,8vw,96px) var(--gutter);font-family:var(--sans);color:var(--text)}
+.pge-testi h2{font-family:var(--serif);font-weight:500;font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 32px;color:var(--ink)}
+.pge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.pge-card{background:var(--paper);border:1px solid var(--rule);border-radius:4px;padding:28px;margin:0;display:flex;flex-direction:column;gap:16px;min-width:0}
+.pge-stars{color:#c8962e;letter-spacing:2px;font-size:14px}
+.pge-card blockquote{margin:0;font-family:var(--serif);font-size:17px;line-height:1.55;color:var(--text);overflow-wrap:anywhere}
+.pge-who{display:flex;align-items:center;gap:12px;margin-top:auto}
+.pge-who strong{display:block;font-size:15px;color:var(--ink)}
+.pge-who span{display:block;font-size:13px;color:var(--muted)}
+.pge-wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:900;display:flex;align-items:center;gap:10px;background:#25d366;color:#fff;text-decoration:none;font-family:var(--sans);font-weight:600;font-size:15px;border-radius:999px;padding:8px 8px 8px 18px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.pge-wa-btn{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pge-wa-btn svg{width:24px;height:24px;fill:#25d366}
+.pge-wa-hint{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:8px}
+.pge-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:6px;font-family:var(--sans);font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .3s;z-index:950}
+.pge-toast.pge-on{opacity:1}
+@media (max-width:640px){
+  .pge-wa-txt{display:none}
+  .pge-wa{padding:6px}
+  .pge-card{padding:22px}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
